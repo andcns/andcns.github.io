@@ -28,6 +28,10 @@
   .pcg-preview .devlog-copy { grid-row: 2; background: var(--ink-raised); }
 }
 /* Project photograph sits behind the existing intro gradient and typography. */
+.pcg-hero::after {
+  width: 100%;
+  background: linear-gradient(90deg, var(--ink) 0%, rgba(9, 11, 16, .97) 36%, rgba(9, 11, 16, .84) 58%, rgba(9, 11, 16, .28) 82%, rgba(9, 11, 16, .05) 100%);
+}
 .pcg-hero-art {
   position: absolute;
   z-index: 0;
@@ -37,12 +41,16 @@
   height: 84%;
   object-fit: cover;
   object-position: 60% 52%;
-  opacity: .68;
+  opacity: .82;
   filter: saturate(.86) contrast(1.05);
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 42%);
   mask-image: linear-gradient(90deg, transparent 0%, #000 42%);
   pointer-events: none;
 }
+.pcg-gallery-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 850px) {
   .pcg-hero-art { right: -30%; width: 130%; opacity: .20; }
+}
+@media (max-width: 700px) {
+  .pcg-gallery-two { grid-template-columns: 1fr; }
 }
