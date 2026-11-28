@@ -41,7 +41,7 @@
 <p class="technical-label">Romanian Countryside PCG / Development journal</p>
 <h1>A Random Road <em>Home</em>
 </h1>
-<p class="intro-summary">An atmospheric, non-combat journey through a procedural Romanian countryside. I direct the visual identity, build environments and authored 3D assets, and define the PCG rules that connect a strategic board to a third-person folklore puzzle. Developed in Unreal Engine 5.8 with extensive AI assistance on gameplay code and tools.</p>
+<p class="intro-summary">A non-combat journey through procedural countryside Romania. I build the environments, PCG rules and assets. Travel takes place on a board; encounters shift to a third-person graveyard.</p>
 </div>
 <img class="pcg-hero-art" src="../assets/images/romanian-pcg/board-variation.jpg" alt="" aria-hidden="true" fetchpriority="high">
 </section>
@@ -57,7 +57,7 @@
 </div>
 <div>
 <span class="technical-label">Milestone</span>
-<strong>Game Off candidate / 1 Dec 2026</strong>
+<strong>Game Off / 1 Dec 2026</strong>
 </div>
 </div>
 </section>
@@ -67,7 +67,7 @@
 <p class="technical-label">Process / October–November 2026</p>
 <h2 id="devlog-title">Development log</h2>
 </div>
-<p class="section-note">From road greyboxes to a playable board-and-biome loop. Open a log for decisions, captures and what still needs work.</p>
+<p class="section-note">Build notes and screenshots, newest first.</p>
 </header>
 <div class="pcg-entries" id="pcg-entries">
 <div class="pcg-entry">
@@ -75,7 +75,7 @@
 <button class="pcg-toggle" type="button" aria-expanded="true" aria-controls="pcg-panel-06" id="pcg-toggle-06">
 <span class="pcg-index">LOG 006</span>
 <span>
-<span class="pcg-toggle-title">Shift: Into the Graveyard</span>
+<span class="pcg-toggle-title">Board to Graveyard</span>
 <span class="pcg-toggle-date">24–27 November 2026 · Biome, bell &amp; build</span>
 </span>
 <span class="pcg-toggle-symbol" aria-hidden="true">+</span>
@@ -83,27 +83,23 @@
 </h3>
 <div class="pcg-panel" id="pcg-panel-06" role="region" aria-labelledby="pcg-toggle-06">
 <article class="pcg-article">
-<p class="technical-label">LOG 006 / 24–27 November 2026 · Game Off candidate</p>
-<p class="pcg-lede">The project's defining transition is now playable: plan a journey on a miniature board, enter an encounter, and step into a third-person Graveyard. The change of perspective is the game's interpretation of the Game Off theme, <em>Shift</em>.</p>
+<p class="technical-label">LOG 006 / 24–27 November 2026</p>
+<p class="pcg-lede">Encounter nodes now switch from the board to third-person exploration. That's our take on the Game Off theme, <em>Shift</em>.</p>
 <figure class="pcg-media">
 <img src="../assets/images/romanian-pcg/graveyard-gameplay.png" alt="Third-person in-engine Graveyard encounter with traveller, fences, trees and a four-note puzzle instruction" loading="lazy">
-<figcaption>Graveyard / In-engine gameplay capture, 25 November. Foliage and camera clearance were still under review.</figcaption>
+<figcaption>Graveyard gameplay / 25 Nov. Tree clearance still needs work.</figcaption>
 </figure>
 <section>
-<h3>Authored landmarks, controlled variation</h3>
-<p>I modelled the church and bell tower assets in Blender, then worked on making the Graveyard generator preserve readable landmarks while varying the surrounding layout. Eight authored layout variants keep the crypt clue, bell interaction and gated exit in a predictable relationship; procedural dressing supplies variation around those constraints.</p>
+<h3>Layouts and assets</h3>
+<p>I modelled the church and bell tower in Blender. The generator uses eight authored layouts, keeping the crypt, bell and exit in place while varying the surrounding dressing.</p>
 </section>
 <section>
-<h3>A small puzzle with a complete consequence</h3>
-<p>The crypt presents a seeded four-note sequence. At the bell, the player enters directions—Forward, Back, Left and Right—with error and success feedback. Solving it opens the exit and returns the player to the board; the encounter consequence is guarded against being applied twice. This is deliberately one focused system, not the start of a larger puzzle framework.</p>
+<h3>Bell puzzle</h3>
+<p>The crypt gives a four-note clue. The player enters Forward, Back, Left and Right at the bell. Correct notes open the gate; exiting returns to the board and applies the result once.</p>
 </section>
 <section>
-<h3>What the candidate proves</h3>
-<p>By 27 November the branch had a successful Windows Shipping build/cook and 47 passing native automation tests. The board, transitions, equipment and Graveyard flow were integrated. That is an engineering milestone, <strong>not</strong> a claim of final release quality: unassisted packaged win/loss tests, all eight visual layouts, another-PC launch, presentation polish and third-party credits still require attention before submission.</p>
-</section>
-<section>
-<h3>The scope decision</h3>
-<p>I am keeping the accepted board generator and rain, and prioritising a clear finishable run over combat, a renderer replacement or a wholesale Blueprint-to-C++ migration. For a jam project, reliability is part of the art direction: the player must understand the road, the risk and the bell.</p>
+<h3>Before submission</h3>
+<p>The 27 Nov branch passed 47 native tests and built for Windows Shipping. Still to check: unassisted packaged runs, all eight layouts, collisions, UI and credits.</p>
 </section>
 </article>
 </div>
@@ -113,7 +109,7 @@
 <button class="pcg-toggle" type="button" aria-expanded="false" aria-controls="pcg-panel-05" id="pcg-toggle-05">
 <span class="pcg-index">LOG 005</span>
 <span>
-<span class="pcg-toggle-title">Weather Is More Than Atmosphere</span>
+<span class="pcg-toggle-title">Weather &amp; Folklore</span>
 <span class="pcg-toggle-date">18–24 November 2026 · Conditions &amp; folklore</span>
 </span>
 <span class="pcg-toggle-symbol" aria-hidden="true">+</span>
@@ -121,23 +117,23 @@
 </h3>
 <div class="pcg-panel" id="pcg-panel-05" role="region" aria-labelledby="pcg-toggle-05" hidden>
 <article class="pcg-article">
-<p class="technical-label">LOG 005 / 18–24 November 2026 · Rules and visual feedback</p>
-<p class="pcg-lede">Rain, fog and time of day started as mood studies. They became conditions that change how a route feels and what a prepared traveller can survive.</p>
+<p class="technical-label">LOG 005 / 18–24 November 2026</p>
+<p class="pcg-lede">Rain, fog and time of day now affect travel and folklore, as well as the look of the board.</p>
 <figure class="pcg-media">
 <img src="../assets/images/romanian-pcg/rain-editor.jpg" alt="Unreal Engine editor preview of rain over the procedural board, with a stream, fences, trees and roads" loading="lazy">
-<figcaption>Rain / Editor preview of the accepted weather treatment, before final UI cleanup.</figcaption>
+<figcaption>Rain / Unreal Editor preview.</figcaption>
 </figure>
 <section>
-<h3>Visual state follows the game state</h3>
-<p>The board maintains a daily forecast and four time phases. Weather and terrain affect the authored travel cost; equipped items can reduce that cost, while insufficient Food makes a journey take longer. The environmental generator visualises these conditions without redefining the legal route graph or its costs. That separation is important: a dramatic fog pass should never secretly change a player's valid move.</p>
+<h3>Weather</h3>
+<p>The daily forecast carries through the run. Terrain, weather and equipment affect Food and travel time. PCG displays those conditions but doesn't change the underlying route rules. I tuned rain and evening lighting around visibility.</p>
 </section>
 <section>
-<h3>Folklore as legible risk</h3>
-<p>Strigoi, Iele and Muma Pădurii are rule-driven encounters tied to terrain, weather and time—not combat enemies. Garlic, Pelin and an Iron Cross protect against their respective effects when equipped. The presence of folklore stays hidden, but the terrain, forecast and villagers' advice give the player something to reason about.</p>
+<h3>Folklore</h3>
+<p>Strigoi, Iele and Muma Pădurii trigger under specific terrain, weather and time conditions. Equipped Garlic, Pelin or Iron Cross can protect the player. Villagers give clues.</p>
 </section>
 <section>
-<h3>Art iteration under constraints</h3>
-<p>I compared lighting and weather previews against route readability and clue visibility. The accepted rain still has rough edges; replacing the entire VFX or rendering approach this close to the jam would create more uncertainty than value. The immediate task is stronger feedback and consistent visibility, not additional effects.</p>
+<h3>Next</h3>
+<p>Keep the current rain for the jam. Improve travel feedback and visibility before adding more effects.</p>
 </section>
 <div class="pcg-gallery pcg-gallery-two">
 <figure class="pcg-gallery-photo">
@@ -157,7 +153,7 @@
 <button class="pcg-toggle" type="button" aria-expanded="false" aria-controls="pcg-panel-04" id="pcg-toggle-04">
 <span class="pcg-index">LOG 004</span>
 <span>
-<span class="pcg-toggle-title">Making the Board Playable</span>
+<span class="pcg-toggle-title">Playable Board</span>
 <span class="pcg-toggle-date">3–18 November 2026 · Strategy layer</span>
 </span>
 <span class="pcg-toggle-symbol" aria-hidden="true">+</span>
@@ -165,23 +161,23 @@
 </h3>
 <div class="pcg-panel" id="pcg-panel-04" role="region" aria-labelledby="pcg-toggle-04" hidden>
 <article class="pcg-article">
-<p class="technical-label">LOG 004 / 3–18 November 2026 · From art test to game board</p>
-<p class="pcg-lede">The miniature countryside became a decision space. The same seeded roads that drive the visuals now support navigation, resources, routes and a beginning-to-end run.</p>
+<p class="technical-label">LOG 004 / 3–18 November 2026</p>
+<p class="pcg-lede">The road generator is connected to a playable run: travel, villagers, encounters, win and loss.</p>
 <figure class="pcg-media">
 <img src="../assets/images/romanian-pcg/playable-board-seed.png" alt="Top-down seeded branching hex board with river, bridge, paths, scattered houses and trees" loading="lazy">
-<figcaption>Playable board / A validation seed with rivers, crossroads and landmarks</figcaption>
+<figcaption>Board seed / Roads, river, bridge and scatter.</figcaption>
 </figure>
 <section>
-<h3>One source of truth</h3>
-<p>The 8×8 board stores its gameplay nodes, road connections, terrain and encounter metadata separately from the scenery. My PCG work follows that graph: it can place buildings, fences, foliage, paths and bridges around legal routes without inventing connections the game does not have. Multiple seeds change the scene while preserving a traversable journey.</p>
+<h3>Board data first</h3>
+<p>The seeded 8×8 board stores the roads, terrain and encounters. My environment PCG follows that data, placing paths, bridges, houses, fences and foliage without changing legal routes.</p>
 </section>
 <section>
-<h3>Planning instead of fighting</h3>
-<p>Players balance Food, Bani and remaining days. Villagers supply advice and trade, and a small backpack with two active equipment slots forces preparation choices. Terrain, weather and folklore make the safest-looking route different from the shortest. I wanted the result to be a board game the player could read, not just a pretty procedural diorama.</p>
+<h3>Travel choices</h3>
+<p>Players manage Food, Bani and the deadline. Villagers offer advice and items; two equipment slots make preparation matter. Terrain and weather change the cost of a route.</p>
 </section>
 <section>
-<h3>Keeping the prototype honest</h3>
-<p>I directed the visual/PCG rules, tested seeds, reviewed failures and iterated the environment. Gameplay and interface code was built extensively with AI assistance under my direction. These captures are working-stage evidence, including temporary assets and UI, rather than final marketing shots.</p>
+<h3>Iteration</h3>
+<p>I tested different seeds, fixed scatter clearance and adjusted the board camera and readability. The images are from development builds.</p>
 </section>
 <div class="pcg-gallery">
 <figure class="pcg-gallery-photo">
@@ -324,7 +320,7 @@
 <aside class="pcg-callout">
 <p class="technical-label">Workflow / Authorship</p>
 <p>
-<strong>Independent game direction and technical-art work, with substantial AI-assisted implementation.</strong> I own the visual direction, procedural composition, authored environment assets, artistic constraints, seed reviews and acceptance decisions. AI has assisted extensively with Blueprint/C++ gameplay code, tests and debugging; I do not present every system's code as hand-written by me. The project also uses temporary third-party assets, including Kenney/KayKit packs. Audio contributions and all external asset licences are being verified for the jam credits.</p>
+I designed the PCG rules and environments, made the church and bell tower assets, and directed the project. Gameplay code and tools are extensively AI-assisted. Some screenshots use Kenney/KayKit placeholders; final credits are being checked.</p>
 </aside>
 </section>
 </main>
