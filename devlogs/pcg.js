@@ -21,7 +21,7 @@
   }
   const requested = entries.find(entry => '#' + entry.querySelector('.pcg-panel').id === location.hash);
   if (requested) open(requested, false);
-  else if (entries.length) open(entries[0], false);
+  else open(null, false);
   for (const img of document.querySelectorAll('.pcg-article img')) {
     img.addEventListener('error', () => {
       const figure = img.closest('figure');
