@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="./pcg.css?v=4">
 <script src="../site.js?v=11" defer>
 </script>
-<script src="./pcg.js?v=2" defer>
+<script src="./pcg.js?v=3" defer>
 </script>
 </head>
 <body>
@@ -38,10 +38,10 @@
 <main>
 <section class="intro shell pcg-hero">
 <div class="intro-copy">
-<p class="technical-label">Romanian Countryside PCG / Development journal</p>
+<p class="technical-label">GitHub Game Off 2026 / Shift</p>
 <h1>A Random Road <em>Home</em>
 </h1>
-<p class="intro-summary">A non-combat journey through procedural countryside Romania. I build the environments, PCG rules and assets. Travel takes place on a board; encounters shift to a third-person graveyard.</p>
+<p class="intro-summary">A non-combat adventure set in rural Romania in the 1990s. A lost traveller must find their way back to their hosts before time runs out.</p>
 </div>
 <img class="pcg-hero-art" src="../assets/images/romanian-pcg/board-variation.jpg" alt="" aria-hidden="true" fetchpriority="high">
 </section>
@@ -61,267 +61,51 @@
 </div>
 </div>
 </section>
+<section class="shell" aria-labelledby="about-project">
+<h2 id="about-project">About the project</h2>
+<p>Plan a route across a seeded board, manage supplies and prepare for Romanian folklore encounters. The game shifts to third-person exploration in the graveyard.</p>
+<p>I led the project, designed and iterated on the PCG rules, built environments and original architecture, and directed visual polish. Gameplay programming and tools were extensively AI-assisted under my direction. The game also uses third-party assets and collaborative audio.</p>
+<p><a href="https://andcns.itch.io/a-random-road-home">Play on itch.io ↗</a></p>
+</section>
 <section class="section shell" aria-labelledby="devlog-title">
 <header class="section-header pcg-log-header">
 <div>
 <p class="technical-label">Process / October–November 2026</p>
 <h2 id="devlog-title">Development log</h2>
 </div>
-<p class="section-note">Build notes and screenshots, newest first.</p>
+<p class="section-note">Five development logs. Select a log to expand.</p>
 </header>
 <div class="pcg-entries" id="pcg-entries">
 <div class="pcg-entry">
-<h3 style="margin:0">
-<button class="pcg-toggle" type="button" aria-expanded="true" aria-controls="pcg-panel-06" id="pcg-toggle-06">
-<span class="pcg-index">LOG 006</span>
-<span>
-<span class="pcg-toggle-title">Board to Graveyard</span>
-<span class="pcg-toggle-date">24–27 November 2026 · Biome, bell &amp; build</span>
-</span>
-<span class="pcg-toggle-symbol" aria-hidden="true">+</span>
-</button>
-</h3>
-<div class="pcg-panel" id="pcg-panel-06" role="region" aria-labelledby="pcg-toggle-06">
-<article class="pcg-article">
-<p class="technical-label">LOG 006 / 24–27 November 2026</p>
-<p class="pcg-lede">Encounter nodes now switch from the board to third-person exploration. That's our take on the Game Off theme, <em>Shift</em>.</p>
-<figure class="pcg-media">
-<img src="../assets/images/romanian-pcg/graveyard-gameplay.png" alt="Third-person in-engine Graveyard encounter with traveller, fences, trees and a four-note puzzle instruction" loading="lazy">
-<figcaption>Graveyard gameplay / 25 Nov. Tree clearance still needs work.</figcaption>
-</figure>
-<section>
-<h3>Layouts and assets</h3>
-<p>I modelled the church and bell tower in Blender. The generator uses eight authored layouts, keeping the crypt, bell and exit in place while varying the surrounding dressing.</p>
-</section>
-<section>
-<h3>Bell puzzle</h3>
-<p>The crypt gives a four-note clue. The player enters Forward, Back, Left and Right at the bell. Correct notes open the gate; exiting returns to the board and applies the result once.</p>
-</section>
-<section>
-<h3>Before submission</h3>
-<p>The 27 Nov branch passed 47 native tests and built for Windows Shipping. Still to check: unassisted packaged runs, all eight layouts, collisions, UI and credits.</p>
-</section>
-</article>
-</div>
-</div>
+<h3 style="margin:0"><button class="pcg-toggle" type="button" aria-expanded="false" aria-controls="pcg-panel-01" id="pcg-toggle-01"><span class="pcg-index">LOG 001</span><span><span class="pcg-toggle-title">Branching paths &amp; scatter</span><span class="pcg-toggle-date">Board PCG · Click to expand</span></span><span class="pcg-toggle-symbol" aria-hidden="true">+</span></button></h3>
+<div class="pcg-panel" id="pcg-panel-01" role="region" aria-labelledby="pcg-toggle-01" hidden><article class="pcg-article"><p class="pcg-lede">I tested seeded routes that split and reconnect, then developed road-aware placement for trees, houses, fences and terrain. The road graph controls movement; scatter follows it.</p>
+<figure class="pcg-media"><img src="../devlog-01-roads-a.jpg" alt="Early branching route prototype" loading="lazy"><figcaption>Early branching route prototype</figcaption></figure>
+<figure class="pcg-media"><img src="../devlog-02-overview.jpg" alt="Road-aware environment scatter" loading="lazy"><figcaption>Road-aware environment scatter</figcaption></figure>
+<figure class="pcg-media"><img src="../devlog-03-overview.jpg" alt="Developed countryside board" loading="lazy"><figcaption>Developed countryside board</figcaption></figure>
+</article></div></div>
 <div class="pcg-entry">
-<h3 style="margin:0">
-<button class="pcg-toggle" type="button" aria-expanded="false" aria-controls="pcg-panel-05" id="pcg-toggle-05">
-<span class="pcg-index">LOG 005</span>
-<span>
-<span class="pcg-toggle-title">Weather &amp; Folklore</span>
-<span class="pcg-toggle-date">18–24 November 2026 · Conditions &amp; folklore</span>
-</span>
-<span class="pcg-toggle-symbol" aria-hidden="true">+</span>
-</button>
-</h3>
-<div class="pcg-panel" id="pcg-panel-05" role="region" aria-labelledby="pcg-toggle-05" hidden>
-<article class="pcg-article">
-<p class="technical-label">LOG 005 / 18–24 November 2026</p>
-<p class="pcg-lede">Rain, fog and time of day now affect travel and folklore, as well as the look of the board.</p>
-<figure class="pcg-media">
-<img src="../assets/images/romanian-pcg/rain-editor.jpg" alt="Unreal Engine editor preview of rain over the procedural board, with a stream, fences, trees and roads" loading="lazy">
-<figcaption>Rain / Unreal Editor preview.</figcaption>
-</figure>
-<section>
-<h3>Weather</h3>
-<p>The daily forecast carries through the run. Terrain, weather and equipment affect Food and travel time. PCG displays those conditions but doesn't change the underlying route rules. I tuned rain and evening lighting around visibility.</p>
-</section>
-<section>
-<h3>Folklore</h3>
-<p>Strigoi, Iele and Muma Pădurii trigger under specific terrain, weather and time conditions. Equipped Garlic, Pelin or Iron Cross can protect the player. Villagers give clues.</p>
-</section>
-<section>
-<h3>Next</h3>
-<p>Keep the current rain for the jam. Improve travel feedback and visibility before adding more effects.</p>
-</section>
-<div class="pcg-gallery pcg-gallery-two">
-<figure class="pcg-gallery-photo">
-<img src="../assets/images/romanian-pcg/evening-editor.jpg" alt="Unreal Engine lighting controller preview showing the countryside board at evening with long shadows" loading="lazy">
-<figcaption>Evening / Lighting and time-of-day authoring preview</figcaption>
-</figure>
-<figure class="pcg-gallery-photo">
-<img src="../assets/images/romanian-pcg/backpack-playtest.jpg" alt="Development build of the board inventory with three items, two equipment slots, parchment UI and generated countryside" loading="lazy">
-<figcaption>Preparation / Two equipped slots and a small owned-item backpack</figcaption>
-</figure>
-</div>
-</article>
-</div>
-</div>
+<h3 style="margin:0"><button class="pcg-toggle" type="button" aria-expanded="false" aria-controls="pcg-panel-02" id="pcg-toggle-02"><span class="pcg-index">LOG 002</span><span><span class="pcg-toggle-title">Biome layouts &amp; scatter</span><span class="pcg-toggle-date">Graveyard PCG · Click to expand</span></span><span class="pcg-toggle-symbol" aria-hidden="true">+</span></button></h3>
+<div class="pcg-panel" id="pcg-panel-02" role="region" aria-labelledby="pcg-toggle-02" hidden><article class="pcg-article"><p class="pcg-lede">I developed eight predefined graveyard layouts with seeded environmental scatter. Key locations remain accessible while foliage and props vary between runs.</p>
+<figure class="pcg-media"><img src="../assets/images/romanian-pcg/graveyard-gameplay.png" alt="Third-person graveyard environment" loading="lazy"><figcaption>Third-person graveyard environment</figcaption></figure>
+</article></div></div>
 <div class="pcg-entry">
-<h3 style="margin:0">
-<button class="pcg-toggle" type="button" aria-expanded="false" aria-controls="pcg-panel-04" id="pcg-toggle-04">
-<span class="pcg-index">LOG 004</span>
-<span>
-<span class="pcg-toggle-title">Playable Board</span>
-<span class="pcg-toggle-date">3–18 November 2026 · Strategy layer</span>
-</span>
-<span class="pcg-toggle-symbol" aria-hidden="true">+</span>
-</button>
-</h3>
-<div class="pcg-panel" id="pcg-panel-04" role="region" aria-labelledby="pcg-toggle-04" hidden>
-<article class="pcg-article">
-<p class="technical-label">LOG 004 / 3–18 November 2026</p>
-<p class="pcg-lede">The road generator is connected to a playable run: travel, villagers, encounters, win and loss.</p>
-<figure class="pcg-media">
-<img src="../assets/images/romanian-pcg/playable-board-seed.png" alt="Top-down seeded branching hex board with river, bridge, paths, scattered houses and trees" loading="lazy">
-<figcaption>Board seed / Roads, river, bridge and scatter.</figcaption>
-</figure>
-<section>
-<h3>Board data first</h3>
-<p>The seeded 8×8 board stores the roads, terrain and encounters. My environment PCG follows that data, placing paths, bridges, houses, fences and foliage without changing legal routes.</p>
-</section>
-<section>
-<h3>Travel choices</h3>
-<p>Players manage Food, Bani and the deadline. Villagers offer advice and items; two equipment slots make preparation matter. Terrain and weather change the cost of a route.</p>
-</section>
-<section>
-<h3>Iteration</h3>
-<p>I tested different seeds, fixed scatter clearance and adjusted the board camera and readability. The images are from development builds.</p>
-</section>
-<div class="pcg-gallery">
-<figure class="pcg-gallery-photo">
-<img src="../assets/images/romanian-pcg/board-variation.jpg" alt="A second generated board seed with branching dirt routes, fields, fences, river and houses" loading="lazy">
-<figcaption>Layout variation / Artist-controlled scatter across a different seed</figcaption>
-</figure>
-</div>
-</article>
-</div>
-</div>
+<h3 style="margin:0"><button class="pcg-toggle" type="button" aria-expanded="false" aria-controls="pcg-panel-03" id="pcg-toggle-03"><span class="pcg-index">LOG 003</span><span><span class="pcg-toggle-title">Weather &amp; time of day</span><span class="pcg-toggle-date">Visual systems · Click to expand</span></span><span class="pcg-toggle-symbol" aria-hidden="true">+</span></button></h3>
+<div class="pcg-panel" id="pcg-panel-03" role="region" aria-labelledby="pcg-toggle-03" hidden><article class="pcg-article"><p class="pcg-lede">I connected rain, fog and lighting to the board's weather and day phases. The same conditions affect travel costs and folklore encounters.</p>
+<figure class="pcg-media"><img src="../assets/images/romanian-pcg/rain-editor.jpg" alt="Rain preview" loading="lazy"><figcaption>Rain preview</figcaption></figure>
+<figure class="pcg-media"><img src="../assets/images/romanian-pcg/evening-editor.jpg" alt="Evening lighting preview" loading="lazy"><figcaption>Evening lighting preview</figcaption></figure>
+</article></div></div>
 <div class="pcg-entry">
-<h3 style="margin:0">
-<button class="pcg-toggle" type="button" aria-expanded="false" aria-controls="pcg-panel-03" id="pcg-toggle-03">
-<span class="pcg-index">LOG 003</span>
-<span>
-<span class="pcg-toggle-title">From Hexes to Countryside</span>
-<span class="pcg-toggle-date">2 November 2026 · Board v0.1</span>
-</span>
-<span class="pcg-toggle-symbol" aria-hidden="true">+</span>
-</button>
-</h3>
-<div class="pcg-panel" id="pcg-panel-03" role="region" aria-labelledby="pcg-toggle-03" hidden>
-<article class="pcg-article">
-<p class="technical-label">LOG 003 / 2 November 2026 · Board v0.1</p>
-<p class="pcg-lede">The final board pass focused on making the landscape feel like one miniature countryside rather than 64 decorated hexes.</p>
-<figure class="pcg-media">
-<img src="../devlog-03-overview.jpg" alt="Final generated board showing paths, river, vegetation and fence clusters" loading="lazy">
-<figcaption>Board v0.1 / Final generated environment</figcaption>
-</figure>
-<section>
-<h3>Controlled natural variation</h3>
-<p>I expanded tree families, grass, crops, rocks and small scatter. Placement rules protect paths and structures while allowing vegetation beneath tree canopies.</p>
-</section>
-<section>
-<h3>Paths, fences and rivers</h3>
-<p>Stone paths gained spacing checks, modular dirt paths were refined around turns and junctions, and scattered fence clusters gained continuity rules. Riverbanks now follow the actual water shape, with sparse partly submerged props.</p>
-</section>
-<section>
-<h3>Board v0.1 locked</h3>
-<p>After comparing seeds and correcting repeated placement failures, I accepted the board's procedural logic for v0.1. Future work on the board will concentrate on the Romanian asset kit and visual presentation. Next: one playable third-person biome.</p>
-</section>
-<div class="pcg-gallery">
-<figure class="pcg-gallery-photo">
-<img src="../devlog-03-river.jpg" alt="Riverbank close-up with fence clusters and plants" loading="lazy">
-<figcaption>Riverbank / Shoreline scatter</figcaption>
-</figure>
-<figure class="pcg-gallery-photo">
-<img src="../devlog-03-routes.jpg" alt="Countryside close-up showing river, branching paths, fences and houses" loading="lazy">
-<figcaption>Countryside / Paths and river</figcaption>
-</figure>
-<figure class="pcg-gallery-photo">
-<img src="../devlog-03-bridge.jpg" alt="Generated board showing bridge crossing and path scattering" loading="lazy">
-<figcaption>Bridge / Environment integration</figcaption>
-</figure>
-</div>
-</article>
-</div>
-</div>
+<h3 style="margin:0"><button class="pcg-toggle" type="button" aria-expanded="false" aria-controls="pcg-panel-04" id="pcg-toggle-04"><span class="pcg-index">LOG 004</span><span><span class="pcg-toggle-title">Gameplay nodes &amp; economy</span><span class="pcg-toggle-date">Board gameplay · Click to expand</span></span><span class="pcg-toggle-symbol" aria-hidden="true">+</span></button></h3>
+<div class="pcg-panel" id="pcg-panel-04" role="region" aria-labelledby="pcg-toggle-04" hidden><article class="pcg-article"><p class="pcg-lede">Travel, villager and encounter nodes turn the generated paths into a playable route. I iterated on Food, Bani, equipment and time costs to make route choice and preparation matter.</p>
+<figure class="pcg-media"><img src="../assets/images/romanian-pcg/playable-board-seed.png" alt="Generated playable board" loading="lazy"><figcaption>Generated playable board</figcaption></figure>
+<figure class="pcg-media"><img src="../assets/images/romanian-pcg/backpack-playtest.jpg" alt="Equipment and inventory" loading="lazy"><figcaption>Equipment and inventory</figcaption></figure>
+</article></div></div>
 <div class="pcg-entry">
-<h3 style="margin:0">
-<button class="pcg-toggle" type="button" aria-expanded="false" aria-controls="pcg-panel-02" id="pcg-toggle-02">
-<span class="pcg-index">LOG 002</span>
-<span>
-<span class="pcg-toggle-title">Making the Environment Respond</span>
-<span class="pcg-toggle-date">October 2026 · Environment rules</span>
-</span>
-<span class="pcg-toggle-symbol" aria-hidden="true">+</span>
-</button>
-</h3>
-<div class="pcg-panel" id="pcg-panel-02" role="region" aria-labelledby="pcg-toggle-02" hidden>
-<article class="pcg-article">
-<p class="technical-label">LOG 002 / October 2026 · Environment rules</p>
-<p class="pcg-lede">Once the roads worked, the next step was making buildings, trees and terrain respond to the generated network.</p>
-<figure class="pcg-media">
-<img src="../devlog-02-overview.jpg" alt="Early environment generator with trees and houses distributed around roads" loading="lazy">
-<figcaption>Early scatter / Route-aware placement</figcaption>
-</figure>
-<section>
-<h3>From scatter to composition</h3>
-<p>I separated the environment generator from route topology and introduced road-aware placement, terrain variety, tree clusters and structures. Artist-facing controls manage density, size and clearance without changing the gameplay connections.</p>
-</section>
-<section>
-<h3>Seed variation</h3>
-<p>Different seeds needed to feel distinct while keeping paths readable and important locations accessible. The screenshots capture early layout tests before the natural-dressing pass.</p>
-</section>
-<div class="pcg-gallery">
-<figure class="pcg-gallery-photo">
-<img src="../devlog-02-seed-b.jpg" alt="Second generated board seed with tree clusters and buildings" loading="lazy">
-<figcaption>Seed variation / Layout B</figcaption>
-</figure>
-<figure class="pcg-gallery-photo">
-<img src="../devlog-02-seed-c.jpg" alt="Third generated board seed with varied house and tree placement" loading="lazy">
-<figcaption>Seed variation / Layout C</figcaption>
-</figure>
-<figure class="pcg-gallery-photo">
-<img src="../devlog-02-ground.jpg" alt="Ground-level view of early procedural routes and structures" loading="lazy">
-<figcaption>Scale and readability test</figcaption>
-</figure>
+<h3 style="margin:0"><button class="pcg-toggle" type="button" aria-expanded="false" aria-controls="pcg-panel-05" id="pcg-toggle-05"><span class="pcg-index">LOG 005</span><span><span class="pcg-toggle-title">Bell puzzle &amp; visual polish</span><span class="pcg-toggle-date">Final jam build · Click to expand</span></span><span class="pcg-toggle-symbol" aria-hidden="true">+</span></button></h3>
+<div class="pcg-panel" id="pcg-panel-05" role="region" aria-labelledby="pcg-toggle-05" hidden><article class="pcg-article"><p class="pcg-lede">I modelled the church and bell tower in Blender. The graveyard puzzle uses a four-note clue to unlock the exit. I refined camera framing, collisions, lighting and UI through playtesting.</p>
+<figure class="pcg-media"><img src="../assets/images/romanian-pcg/graveyard-gameplay.png" alt="Graveyard development capture" loading="lazy"><figcaption>Graveyard development capture</figcaption></figure>
+</article></div></div>
 </div>
-</article>
-</div>
-</div>
-<div class="pcg-entry">
-<h3 style="margin:0">
-<button class="pcg-toggle" type="button" aria-expanded="false" aria-controls="pcg-panel-01" id="pcg-toggle-01">
-<span class="pcg-index">LOG 001</span>
-<span>
-<span class="pcg-toggle-title">Building the Road Network</span>
-<span class="pcg-toggle-date">October 2026 · Board topology</span>
-</span>
-<span class="pcg-toggle-symbol" aria-hidden="true">+</span>
-</button>
-</h3>
-<div class="pcg-panel" id="pcg-panel-01" role="region" aria-labelledby="pcg-toggle-01" hidden>
-<article class="pcg-article">
-<p class="technical-label">LOG 001 / October 2026 · Board topology</p>
-<p class="pcg-lede">The starting point was a seeded hex board with routes that split and reconnect, not several parallel lines.</p>
-<figure class="pcg-media">
-<img src="../devlog-01-roads-a.jpg" alt="Early greybox board showing generated branching route network" loading="lazy">
-<figcaption>Road prototype / Seed A</figcaption>
-</figure>
-<section>
-<h3>Routes that actually connect</h3>
-<p>I directed the generator towards a bending start-to-finish route with meaningful branches and junctions. Explicit connections are stored as board data, independently of the visible road meshes.</p>
-</section>
-<section>
-<h3>Reliable regeneration</h3>
-<p>Each new seed changes the layout while preserving legal connectivity. These early greybox captures show the road logic before environment dressing was introduced.</p>
-</section>
-<div class="pcg-gallery">
-<figure class="pcg-gallery-photo">
-<img src="../devlog-01-roads-b.jpg" alt="Alternative greybox route layout showing splits and merges" loading="lazy">
-<figcaption>Road prototype / Seed B</figcaption>
-</figure>
-</div>
-</article>
-</div>
-</div>
-</div>
-<aside class="pcg-callout">
-<p class="technical-label">Workflow / Authorship</p>
-<p>
-I designed the PCG rules and environments, made the church and bell tower assets, and directed the project. Gameplay code and tools are extensively AI-assisted. Some screenshots use Kenney/KayKit placeholders; final credits are being checked.</p>
-</aside>
 </section>
 </main>
 <footer class="site-footer shell">
