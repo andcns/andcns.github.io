@@ -187,8 +187,20 @@
 
   // Lightweight pages (About / Current Project) do not need a dialog/lightbox tree.
   // Only initialise the lightbox when zoomable media is actually present.
-  if (!document.querySelector("[data-zoom-src]")) return;
+  // Project galleries are injected after this script runs. Keep delegated image viewing available.
 
+
+  const zoomIcon = '<svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 20 20"></path></svg>';
+  function refreshZoomIcons() {
+    document.querySelectorAll(".zoom-hint").forEach(hint => {
+      if (hint.dataset.iconOnly === "true") return;
+      hint.dataset.iconOnly = "true";
+      hint.innerHTML = zoomIcon;
+      hint.setAttribute("aria-hidden", "true");
+    });
+  }
+  refreshZoomIcons();
+  new MutationObserver(refreshZoomIcons).observe(document.body, { childList: true, subtree: true });
   const lightbox = document.createElement("dialog");
   lightbox.className = "image-lightbox";
   lightbox.setAttribute("aria-label", "Expanded project image");
@@ -228,7 +240,7 @@
 
   document.addEventListener("click", (event) => {
     const zoomTarget = event.target.closest("[data-zoom-src]");
-    if (zoomTarget) openLightbox(zoomTarget.dataset.zoomSrc, zoomTarget.dataset.zoomCaption || "Expanded project image");
+    if (zoomTarget) { event.preventDefault(); openLightbox(zoomTarget.dataset.zoomSrc, zoomTarget.dataset.zoomCaption || "Expanded project image"); }
   });
   lightboxClose.addEventListener("click", closeLightbox);
   lightbox.addEventListener("click", (event) => { if (event.target === lightbox) closeLightbox(); });
