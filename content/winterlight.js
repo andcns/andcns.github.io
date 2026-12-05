@@ -301,10 +301,6 @@
         </div>
 
         <div class="wl-full-gameplay">
-          <p class="technical-label">Trailer</p>
-          <video controls playsinline preload="none" poster="${media.gameplayPoster}">
-            <source src="${media.gameplay}" type="video/mp4" />
-          </video>
           <a class="wl-build-download" href="https://github.com/andcns/andcns.github.io/releases/latest/download/Project_Winterlight_Win.rar" download>
             <span>
               <strong>Download build here</strong>
@@ -327,23 +323,9 @@
     </div>`;
 
   function heroVideoMarkup() {
-    return `<video class="wl-dialog-video" muted loop playsinline webkit-playsinline preload="none" poster="${media.heroPoster}">
-      <source data-src="${media.heroVideo}" type="video/mp4" />
+    return `<video class="wl-dialog-video" controls playsinline preload="metadata" poster="${media.gameplayPoster}" aria-label="Project Winterlight trailer">
+      <source src="${media.gameplay}" type="video/mp4" />
     </video>`;
-  }
-
-  function enhanceCard() {
-    const card = document.querySelector('[data-project="project-winterlight"]');
-    if (!card) return;
-    const cardMedia = card.querySelector(".card-media");
-    if (!cardMedia) return;
-    cardMedia.insertAdjacentHTML("beforeend", `<video class="wl-card-video" muted loop playsinline webkit-playsinline preload="none" aria-hidden="true">
-      <source data-src="${media.heroVideo}" type="video/mp4" />
-    </video>`);
-    const video = cardMedia.querySelector(".wl-card-video");
-    video.addEventListener("playing", () => video.classList.add("is-playing"));
-    video.addEventListener("error", () => video.classList.remove("is-playing"));
-    observeVideo(video);
   }
 
   const saveData = navigator.connection?.saveData === true;
@@ -422,7 +404,6 @@
       }
 
       if (!hero.querySelector(".wl-dialog-video")) hero.innerHTML = heroVideoMarkup();
-      observeVideo(hero.querySelector(".wl-dialog-video"));
       host.className = "dialog-case-study-host";
       if (!host.querySelector(".wl-case-study")) {
         host.innerHTML = caseStudyHtml;
@@ -434,7 +415,6 @@
     }
   }
 
-  enhanceCard();
   syncDialog();
 
   const title = document.querySelector("#dialog-title");
@@ -447,7 +427,6 @@
         dialog.querySelectorAll("video").forEach((video) => video.pause());
         retryVisibleVideos();
       } else {
-        document.querySelector(".wl-card-video")?.pause();
         syncDialog();
       }
     }).observe(dialog, { attributes: true, attributeFilter: ["open"] });
