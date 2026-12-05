@@ -144,7 +144,7 @@
   function patchProjects() {
     patchHomepage();
     patchCardAffordances();
-    patchWinterlight(document.querySelector(".wl-case-study"));
+    patchWinterlight(document.querySelector(".wl-case-study:not(.rr-case-study)"));
     patchRay(document.querySelector(".rd-case-study"));
     patchCyber(document.querySelector(".cs-case-study"));
     patchLumberjill(document.querySelector(".lj-case-study"));
