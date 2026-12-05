@@ -99,6 +99,8 @@
     const project = content.selectedWork.find((item) => item.slug === slug);
     if (!project || project.wip) return;
 
+    const host = dialog.querySelector(".dialog-content > .dialog-placeholder, .dialog-content > [class*=\"case-study-host\"]");
+    if (host) { host.className = "dialog-placeholder"; host.replaceChildren(); }
     document.querySelector("#dialog-hero").innerHTML = projectMedia(project, "dialog-pending", true);
     document.querySelector("#dialog-label").textContent = project.label;
     document.querySelector("#dialog-title").textContent = project.title;
