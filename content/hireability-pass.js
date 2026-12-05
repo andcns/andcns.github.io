@@ -28,7 +28,7 @@
       if (open.dataset.iconPass === "true") return;
       open.dataset.iconPass = "true";
       open.setAttribute("aria-hidden", "true");
-      open.innerHTML = `<img class="click-hand-icon" src="./assets/ui/click-hand-copper.png" alt="" />`;
+      open.innerHTML = `<svg class="click-hand-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M11 16V6a2.5 2.5 0 0 1 5 0v9-4a2.5 2.5 0 0 1 5 0v5-2a2.5 2.5 0 0 1 5 0v7c0 5-3 8-8 8h-2c-3 0-5-2-7-4l-5-6a2.5 2.5 0 0 1 4-3l3 3" stroke="#dba16e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 5 3 3M20 4l2-2M6 10H3" stroke="#dba16e" stroke-width="1.5" stroke-linecap="round"/></svg>`;
     });
   }
 
