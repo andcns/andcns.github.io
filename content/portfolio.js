@@ -3,11 +3,11 @@ window.PORTFOLIO_CONTENT = {
 {
   "slug": "a-random-road-home",
   "title": "A Random Road Home",
-  "label": "Technical art · Gameplay-driven PCG",
-  "role": "Project lead · PCG · Environment art",
+  "label": "Game Off 2026 · Technical art · AI-assisted PCG",
+  "role": "Project lead · Art direction · Procedural design",
   "tools": "Unreal Engine 5.8 · PCG · Blender",
-  "outcome": "Game Off 2026 · Playable team prototype",
-  "summary": "A seeded rural Romanian adventure where gameplay routes drive procedural environment assembly, with eight authored graveyard layouts and seeded environmental variation.",
+  "outcome": "Game Off 2026 · Playable prototype",
+  "summary": "A non-combat adventure through 1990s rural Romania, shifting from a seeded strategy board to a third-person graveyard puzzle. I led art direction and procedural system design, with extensive AI-assisted implementation.",
   "image": "./assets/images/romanian-pcg/board-variation.jpg",
   "featured": true
 },
