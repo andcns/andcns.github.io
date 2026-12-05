@@ -337,10 +337,13 @@
     if (!card) return;
     const cardMedia = card.querySelector(".card-media");
     if (!cardMedia) return;
-    cardMedia.innerHTML = `<video class="wl-card-video" muted loop playsinline webkit-playsinline preload="none" poster="${media.heroPoster}" aria-hidden="true">
+    cardMedia.insertAdjacentHTML("beforeend", `<video class="wl-card-video" muted loop playsinline webkit-playsinline preload="none" aria-hidden="true">
       <source data-src="${media.heroVideo}" type="video/mp4" />
-    </video>`;
-    observeVideo(cardMedia.querySelector(".wl-card-video"));
+    </video>`);
+    const video = cardMedia.querySelector(".wl-card-video");
+    video.addEventListener("playing", () => video.classList.add("is-playing"));
+    video.addEventListener("error", () => video.classList.remove("is-playing"));
+    observeVideo(video);
   }
 
   const saveData = navigator.connection?.saveData === true;
