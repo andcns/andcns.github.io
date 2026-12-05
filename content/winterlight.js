@@ -45,8 +45,8 @@
   const loopVideo = (src, poster, label, className = "") => `
     <div class="wl-video-frame ${className}">
       <p class="technical-label">${label}</p>
-      <video data-wl-loop autoplay muted loop playsinline webkit-playsinline preload="auto" poster="${poster}">
-        <source src="${src}" type="video/mp4" />
+      <video data-wl-loop muted loop playsinline webkit-playsinline preload="none" poster="${poster}">
+        <source data-src="${src}" type="video/mp4" />
       </video>
     </div>`;
 
@@ -302,7 +302,7 @@
 
         <div class="wl-full-gameplay">
           <p class="technical-label">Trailer</p>
-          <video controls playsinline preload="metadata" poster="${media.gameplayPoster}">
+          <video controls playsinline preload="none" poster="${media.gameplayPoster}">
             <source src="${media.gameplay}" type="video/mp4" />
           </video>
           <a class="wl-build-download" href="https://github.com/andcns/andcns.github.io/releases/latest/download/Project_Winterlight_Win.rar" download>
@@ -327,8 +327,8 @@
     </div>`;
 
   function heroVideoMarkup() {
-    return `<video class="wl-dialog-video" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="${media.heroPoster}">
-      <source src="${media.heroVideo}" type="video/mp4" />
+    return `<video class="wl-dialog-video" muted loop playsinline webkit-playsinline preload="none" poster="${media.heroPoster}">
+      <source data-src="${media.heroVideo}" type="video/mp4" />
     </video>`;
   }
 
@@ -337,74 +337,64 @@
     if (!card) return;
     const cardMedia = card.querySelector(".card-media");
     if (!cardMedia) return;
-    cardMedia.innerHTML = `<video class="wl-card-video" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="${media.heroPoster}" aria-hidden="true">
-      <source src="${media.heroVideo}" type="video/mp4" />
+    cardMedia.innerHTML = `<video class="wl-card-video" muted loop playsinline webkit-playsinline preload="none" poster="${media.heroPoster}" aria-hidden="true">
+      <source data-src="${media.heroVideo}" type="video/mp4" />
     </video>`;
-    prepareAutoplayVideo(cardMedia.querySelector(".wl-card-video"));
+    observeVideo(cardMedia.querySelector(".wl-card-video"));
   }
 
-  let loopObserver;
+  const saveData = navigator.connection?.saveData === true;
+  const observed = new Set();
+  const videoObserver = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting, intersectionRatio} of entries) {
+      if (isIntersecting && intersectionRatio >= .12) prepareAutoplayVideo(target);
+      else target.pause();
+    }
+  }, {threshold: [0, .12]});
+
+  function observeVideo(video) {
+    if (!video || observed.has(video)) return;
+    observed.add(video);
+    videoObserver.observe(video);
+  }
 
   function prepareAutoplayVideo(video) {
-    if (!video) return;
+    if (!video || reducedMotion.matches || saveData || document.hidden) return;
+    const dialog = document.querySelector("#project-dialog");
+    if (video.closest("dialog") ? !dialog?.open : dialog?.open) return;
     video.muted = true;
     video.defaultMuted = true;
-    video.autoplay = true;
-    video.loop = true;
-    video.playsInline = true;
-    video.setAttribute("muted", "");
-    video.setAttribute("autoplay", "");
-    video.setAttribute("playsinline", "");
-    video.setAttribute("webkit-playsinline", "");
-    video.preload = "auto";
-
-    const tryPlay = () => {
-      const result = video.play();
-      if (result && typeof result.catch === "function") result.catch(() => {});
-    };
-
-    if (video.readyState >= 2) {
-      tryPlay();
-    } else {
-      video.addEventListener("canplay", tryPlay, { once: true });
+    const source = video.querySelector("source[data-src]");
+    if (source && !source.hasAttribute("src")) {
+      source.src = source.dataset.src;
       video.load();
     }
+    if (video.paused) video.play()?.catch(() => {});
   }
 
   function retryVisibleVideos() {
-    document.querySelectorAll(".wl-card-video, .wl-dialog-video, video[data-wl-loop]").forEach((video) => {
-      const rect = video.getBoundingClientRect();
-      const visible = rect.bottom > 0 && rect.right > 0 && rect.top < window.innerHeight && rect.left < window.innerWidth;
+    for (const video of observed) {
+      if (!video.isConnected) {
+        videoObserver.unobserve(video);
+        observed.delete(video);
+        continue;
+      }
+      const r = video.getBoundingClientRect();
+      const visible = r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth;
       if (visible) prepareAutoplayVideo(video);
-    });
+      else video.pause();
+    }
   }
 
   function setupLoopVideos(scope) {
-    if (loopObserver) loopObserver.disconnect();
-    const videos = [...scope.querySelectorAll("video[data-wl-loop]")];
-    videos.forEach(prepareAutoplayVideo);
-    if (!videos.length) return;
-
-    loopObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting && entry.intersectionRatio > 0.12) {
-          prepareAutoplayVideo(entry.target);
-        } else {
-          entry.target.pause();
-        }
-      });
-    }, { threshold: [0, 0.12, 0.4] });
-
-    videos.forEach((video) => loopObserver.observe(video));
+    scope.querySelectorAll("video[data-wl-loop]").forEach(observeVideo);
   }
 
-  ["pointerdown", "touchstart", "click"].forEach((eventName) => {
-    document.addEventListener(eventName, retryVisibleVideos, { passive: true, capture: true });
-  });
-
+  document.addEventListener("click", retryVisibleVideos, {passive:true});
   window.addEventListener("pageshow", retryVisibleVideos);
   document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) retryVisibleVideos();
+    if (document.hidden) observed.forEach(video => video.pause());
+    else retryVisibleVideos();
   });
 
   function restoreDefaultPlaceholder(host) {
@@ -429,14 +419,14 @@
       }
 
       if (!hero.querySelector(".wl-dialog-video")) hero.innerHTML = heroVideoMarkup();
-      prepareAutoplayVideo(hero.querySelector(".wl-dialog-video"));
+      observeVideo(hero.querySelector(".wl-dialog-video"));
       host.className = "dialog-case-study-host";
       if (!host.querySelector(".wl-case-study")) {
         host.innerHTML = caseStudyHtml;
         setupLoopVideos(host);
       }
     } else if (host.classList.contains("dialog-case-study-host")) {
-      if (loopObserver) loopObserver.disconnect();
+      retryVisibleVideos();
       restoreDefaultPlaceholder(host);
     }
   }
@@ -452,7 +442,9 @@
     new MutationObserver(() => {
       if (!dialog.open) {
         dialog.querySelectorAll("video").forEach((video) => video.pause());
+        retryVisibleVideos();
       } else {
+        document.querySelector(".wl-card-video")?.pause();
         syncDialog();
       }
     }).observe(dialog, { attributes: true, attributeFilter: ["open"] });
