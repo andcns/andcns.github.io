@@ -17,6 +17,7 @@
     links.innerHTML = `
       <a href="mailto:andreipurcareata@gmail.com">Email <span aria-hidden="true">↗</span></a>
       <a href="https://www.linkedin.com/in/andreicns">LinkedIn <span aria-hidden="true">↗</span></a>
+      <a href="https://andcns.itch.io/">itch.io <span aria-hidden="true">↗</span></a>
       <a href="./assets/files/Andrei-Purcareata-CV.pdf">CV <span aria-hidden="true">↓</span></a>`;
     summary.after(links);
   }
