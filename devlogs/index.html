@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090b10">
-<meta name="description" content="A Random Road Home — Andrei Purcăreață's technical art and procedural world-building devlogs for an Unreal Engine 5.8 Game Off adventure.">
-<title>A Random Road Home — Technical Art Devlogs</title>
+<meta name="description" content="Daemon Vuul - Contracts — a procedural bounty hunting sandbox and technical art development project.">
+<title>Daemon Vuul - Contracts — Current Project</title>
 <link rel="stylesheet" href="../styles.css?v=11">
 <link rel="stylesheet" href="./pcg.css?v=4">
 <script src="../site.js?v=11" defer>
@@ -36,77 +36,10 @@
 </nav>
 </header>
 <main>
-<section class="intro shell pcg-hero">
-<div class="intro-copy">
-<p class="technical-label">GitHub Game Off 2026 / Shift</p>
-<h1>A Random Road <em>Home</em>
-</h1>
-<p class="intro-summary">A non-combat adventure set in rural Romania in the 1990s. A lost traveller must find their way back to their hosts before time runs out.</p>
-</div>
-<img class="pcg-hero-art" src="../assets/images/romanian-pcg/board-variation.jpg" alt="" aria-hidden="true" fetchpriority="high">
-</section>
-<section class="shell" aria-label="Project at a glance">
-<div class="pcg-overview">
-<div>
-<span class="technical-label">Engine</span>
-<strong>Unreal Engine 5.8</strong>
-</div>
-<div>
-<span class="technical-label">My focus</span>
-<strong>PCG · Environment art · Art direction</strong>
-</div>
-<div>
-<span class="technical-label">Milestone</span>
-<strong>Game Off / 1 Dec 2026</strong>
-</div>
-</div>
-</section>
-<section class="shell" aria-labelledby="about-project">
-<h2 id="about-project">About the project</h2>
-<p>Plan a route across a seeded board, manage supplies and prepare for Romanian folklore encounters. The game shifts to third-person exploration in the graveyard.</p>
-<p>I led the project, designed and iterated on the PCG rules, built environments and original architecture, and directed visual polish. Gameplay programming and tools were extensively AI-assisted under my direction. The game also uses third-party assets and collaborative audio.</p>
-<p><a href="https://andcns.itch.io/a-random-road-home">Play on itch.io ↗</a></p>
-</section>
-<section class="section shell" aria-labelledby="devlog-title">
-<header class="section-header pcg-log-header">
-<div>
-<p class="technical-label">Process / October–November 2026</p>
-<h2 id="devlog-title">Development log</h2>
-</div>
-<p class="section-note">Five development logs. Select a log to expand.</p>
-</header>
-<div class="pcg-entries" id="pcg-entries">
-<div class="pcg-entry">
-<h3 style="margin:0"><button class="pcg-toggle" type="button" aria-expanded="false" aria-controls="pcg-panel-01" id="pcg-toggle-01"><span class="pcg-index">LOG 001</span><span><span class="pcg-toggle-title">Branching paths &amp; scatter</span><span class="pcg-toggle-date">Board PCG · Click to expand</span></span><span class="pcg-toggle-symbol" aria-hidden="true">+</span></button></h3>
-<div class="pcg-panel" id="pcg-panel-01" role="region" aria-labelledby="pcg-toggle-01" hidden><article class="pcg-article"><p class="pcg-lede">I tested seeded routes that split and reconnect, then developed road-aware placement for trees, houses, fences and terrain. The road graph controls movement; scatter follows it.</p>
-<figure class="pcg-media"><img src="../devlog-01-roads-a.jpg" alt="Early branching route prototype" loading="lazy"><figcaption>Early branching route prototype</figcaption></figure>
-<figure class="pcg-media"><img src="../devlog-02-overview.jpg" alt="Road-aware environment scatter" loading="lazy"><figcaption>Road-aware environment scatter</figcaption></figure>
-<figure class="pcg-media"><img src="../devlog-03-overview.jpg" alt="Developed countryside board" loading="lazy"><figcaption>Developed countryside board</figcaption></figure>
-</article></div></div>
-<div class="pcg-entry">
-<h3 style="margin:0"><button class="pcg-toggle" type="button" aria-expanded="false" aria-controls="pcg-panel-02" id="pcg-toggle-02"><span class="pcg-index">LOG 002</span><span><span class="pcg-toggle-title">Biome layouts &amp; scatter</span><span class="pcg-toggle-date">Graveyard PCG · Click to expand</span></span><span class="pcg-toggle-symbol" aria-hidden="true">+</span></button></h3>
-<div class="pcg-panel" id="pcg-panel-02" role="region" aria-labelledby="pcg-toggle-02" hidden><article class="pcg-article"><p class="pcg-lede">I developed eight predefined graveyard layouts with seeded environmental scatter. Key locations remain accessible while foliage and props vary between runs.</p>
-<figure class="pcg-media"><img src="../assets/images/romanian-pcg/graveyard-gameplay.png" alt="Third-person graveyard environment" loading="lazy"><figcaption>Third-person graveyard environment</figcaption></figure>
-</article></div></div>
-<div class="pcg-entry">
-<h3 style="margin:0"><button class="pcg-toggle" type="button" aria-expanded="false" aria-controls="pcg-panel-03" id="pcg-toggle-03"><span class="pcg-index">LOG 003</span><span><span class="pcg-toggle-title">Weather &amp; time of day</span><span class="pcg-toggle-date">Visual systems · Click to expand</span></span><span class="pcg-toggle-symbol" aria-hidden="true">+</span></button></h3>
-<div class="pcg-panel" id="pcg-panel-03" role="region" aria-labelledby="pcg-toggle-03" hidden><article class="pcg-article"><p class="pcg-lede">I connected rain, fog and lighting to the board's weather and day phases. The same conditions affect travel costs and folklore encounters.</p>
-<figure class="pcg-media"><img src="../assets/images/romanian-pcg/rain-editor.jpg" alt="Rain preview" loading="lazy"><figcaption>Rain preview</figcaption></figure>
-<figure class="pcg-media"><img src="../assets/images/romanian-pcg/evening-editor.jpg" alt="Evening lighting preview" loading="lazy"><figcaption>Evening lighting preview</figcaption></figure>
-</article></div></div>
-<div class="pcg-entry">
-<h3 style="margin:0"><button class="pcg-toggle" type="button" aria-expanded="false" aria-controls="pcg-panel-04" id="pcg-toggle-04"><span class="pcg-index">LOG 004</span><span><span class="pcg-toggle-title">Gameplay nodes &amp; economy</span><span class="pcg-toggle-date">Board gameplay · Click to expand</span></span><span class="pcg-toggle-symbol" aria-hidden="true">+</span></button></h3>
-<div class="pcg-panel" id="pcg-panel-04" role="region" aria-labelledby="pcg-toggle-04" hidden><article class="pcg-article"><p class="pcg-lede">Travel, villager and encounter nodes turn the generated paths into a playable route. I iterated on Food, Bani, equipment and time costs to make route choice and preparation matter.</p>
-<figure class="pcg-media"><img src="../assets/images/romanian-pcg/playable-board-seed.png" alt="Generated playable board" loading="lazy"><figcaption>Generated playable board</figcaption></figure>
-<figure class="pcg-media"><img src="../assets/images/romanian-pcg/backpack-playtest.jpg" alt="Equipment and inventory" loading="lazy"><figcaption>Equipment and inventory</figcaption></figure>
-</article></div></div>
-<div class="pcg-entry">
-<h3 style="margin:0"><button class="pcg-toggle" type="button" aria-expanded="false" aria-controls="pcg-panel-05" id="pcg-toggle-05"><span class="pcg-index">LOG 005</span><span><span class="pcg-toggle-title">Bell puzzle &amp; visual polish</span><span class="pcg-toggle-date">Final jam build · Click to expand</span></span><span class="pcg-toggle-symbol" aria-hidden="true">+</span></button></h3>
-<div class="pcg-panel" id="pcg-panel-05" role="region" aria-labelledby="pcg-toggle-05" hidden><article class="pcg-article"><p class="pcg-lede">I modelled the church and bell tower in Blender. The graveyard puzzle uses a four-note clue to unlock the exit. I refined camera framing, collisions, lighting and UI through playtesting.</p>
-<figure class="pcg-media"><img src="../assets/images/romanian-pcg/graveyard-gameplay.png" alt="Graveyard development capture" loading="lazy"><figcaption>Graveyard development capture</figcaption></figure>
-</article></div></div>
-</div>
-</section>
+<section class="page-intro shell" aria-labelledby="contracts-title"><p class="technical-label">Current work / Coming soon</p><div class="page-intro-grid"><h1 id="contracts-title">Daemon Vuul <em>- Contracts</em></h1><p>A procedural bounty hunting sandbox.</p></div></section>
+<section class="shell" aria-label="Project at a glance"><div class="pcg-overview"><div><span class="technical-label">Engine</span><strong>Unreal Engine</strong></div><div><span class="technical-label">Focus</span><strong>PCG · Stylised rendering</strong></div><div><span class="technical-label">Development</span><strong>Planned January 2027</strong></div></div></section>
+<section class="section shell" aria-labelledby="vision"><header class="section-header pcg-log-header"><div><p class="technical-label">Project / Vision</p><h2 id="vision">Different contracts. Different approaches.</h2></div><p class="section-note">A third-person sci-fi bounty hunting game built around procedural missions and player choice.</p></header><p>Play as Daemon Vuul, a veteran bounty hunter travelling between planets. Contracts combine recon, target tracking, stealth and combat in environments designed to support multiple approaches. A narrative-led campaign connects the individual missions.</p><p>My technical focus is to develop a deeper hands-on understanding of Unreal PCG and stylised shaders, while building a small, playable experience.</p></section>
+<section class="section shell" aria-labelledby="roadmap"><header class="section-header pcg-log-header"><div><p class="technical-label">Development / Planned milestones</p><h2 id="roadmap">Roadmap</h2></div><p class="section-note">An iterative roadmap, not a release schedule.</p></header><div class="pcg-entries"><article class="pcg-entry" style="padding:22px 0"><p class="technical-label">01 / Planned</p><h3 style="margin:8px 0">Core prototype</h3><p style="color:var(--paper-soft)">Greybox a playable contract with movement, stealth, combat and target interaction.</p></article><article class="pcg-entry" style="padding:22px 0"><p class="technical-label">02 / Planned</p><h3 style="margin:8px 0">Procedural contracts</h3><p style="color:var(--paper-soft)">Build and test PCG environments, mission constraints and reproducible variation.</p></article><article class="pcg-entry" style="padding:22px 0"><p class="technical-label">03 / Planned</p><h3 style="margin:8px 0">Visual development</h3><p style="color:var(--paper-soft)">Develop adjustable cel shading, outlines and stylised environment art; explore manga-inspired cinematic effects.</p></article><article class="pcg-entry" style="padding:22px 0"><p class="technical-label">04 / Planned</p><h3 style="margin:8px 0">Playable experience</h3><p style="color:var(--paper-soft)">Connect the systems into a short, completable prototype. Target: approximately one year of development.</p></article></div></section>
 </main>
 <footer class="site-footer shell">
 <span>Andrei-Constantin Purcăreață</span>
