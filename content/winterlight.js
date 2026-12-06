@@ -31,7 +31,7 @@
 
   const zoomImage = (src, alt, className = "") => `
     <button class="zoomable-image ${className}" type="button" data-zoom-src="${src}" data-zoom-caption="${alt}" aria-label="Enlarge ${alt}">
-      <img src="${src}" alt="${alt}" loading="lazy" />
+      <img src="${src}" alt="${alt}" loading="lazy" decoding="async" />
       <span class="zoom-hint" aria-hidden="true">
         <svg viewBox="0 0 24 24" focusable="false">
           <circle cx="10.5" cy="10.5" r="6.5"></circle>
@@ -323,22 +323,28 @@
     </div>`;
 
   function heroVideoMarkup() {
-    return `<video class="wl-dialog-video" controls playsinline preload="metadata" poster="${media.gameplayPoster}" aria-label="Project Winterlight trailer">
+    return `<video class="wl-dialog-video" controls playsinline preload="none" poster="${media.gameplayPoster}" aria-label="Project Winterlight trailer">
       <source src="${media.gameplay}" type="video/mp4" />
     </video>`;
   }
 
   const saveData = navigator.connection?.saveData === true;
   const observed = new Set();
-  const videoObserver = new IntersectionObserver(entries => {
+  const videoObserver = typeof IntersectionObserver === "function" ? new IntersectionObserver(entries => {
     for (const {target, isIntersecting, intersectionRatio} of entries) {
       if (isIntersecting && intersectionRatio >= .12) prepareAutoplayVideo(target);
       else target.pause();
     }
-  }, {threshold: [0, .12]});
+  }, {threshold: [0, .12]}) : {observe(){},unobserve(){}};
 
   function observeVideo(video) {
     if (!video || observed.has(video)) return;
+    video.controls = true;
+    if (reducedMotion.matches || saveData || typeof IntersectionObserver !== "function") {
+      const source = video.querySelector("source[data-src]");
+      if (source && !source.hasAttribute("src")) source.src = source.dataset.src;
+      return;
+    }
     observed.add(video);
     videoObserver.observe(video);
   }
@@ -385,9 +391,7 @@
   function restoreDefaultPlaceholder(host) {
     if (!host) return;
     host.className = "dialog-placeholder";
-    host.innerHTML = `
-      <p class="technical-label">Case study / Next implementation pass</p>
-      <p>The full visual breakdown, problem, solution and contribution sections will be assembled with you project by project.</p>`;
+    host.replaceChildren();
   }
 
   function syncDialog() {
