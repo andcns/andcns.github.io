@@ -174,5 +174,6 @@
   document.head.appendChild(style);
 
   patchProjects();
-  new MutationObserver(patchProjects).observe(document.body, { childList: true, subtree: true });
+  const projectDialog = document.querySelector("#project-dialog");
+  if (projectDialog) new MutationObserver(patchProjects).observe(projectDialog, { childList: true, subtree: true });
 })();
