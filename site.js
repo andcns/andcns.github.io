@@ -152,7 +152,7 @@
     if (!selectedGrid.children.length) selectedGrid.innerHTML = content.selectedWork.map(selectedCard).join("");
     selectedGrid.addEventListener("click", (event) => {
       const card = event.target.closest("[data-project]");
-      if (card) {
+      if (card && dialog && typeof dialog.showModal === "function" && !event.defaultPrevented && event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
         event.preventDefault();
         openProject(card.dataset.project);
       }
@@ -170,14 +170,22 @@
       project ? openProject(project, false) : closeProject(false);
     });
     const requestedProject = new URL(window.location.href).searchParams.get("project");
-    if (requestedProject) openProject(requestedProject, false);
+    if (requestedProject && typeof dialog.showModal === "function") openProject(requestedProject, false);
   }
 
   if (menuButton && nav) {
+    menuButton.closest(".site-header")?.classList.add("nav-enhanced");
     menuButton.addEventListener("click", () => {
       const open = menuButton.getAttribute("aria-expanded") === "true";
       menuButton.setAttribute("aria-expanded", String(!open));
       nav.classList.toggle("site-nav-open", !open);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
+        menuButton.setAttribute("aria-expanded", "false");
+        nav.classList.remove("site-nav-open");
+        menuButton.focus();
+      }
     });
     nav.addEventListener("click", () => {
       menuButton.setAttribute("aria-expanded", "false");
@@ -199,15 +207,16 @@
       hint.setAttribute("aria-hidden", "true");
     });
   }
+  if (!dialog && !document.querySelector("[data-zoom-src]")) return;
   refreshZoomIcons();
-  new MutationObserver(refreshZoomIcons).observe(document.body, { childList: true, subtree: true });
+  if (dialog) new MutationObserver(refreshZoomIcons).observe(dialog, { childList: true, subtree: true });
   const lightbox = document.createElement("dialog");
   lightbox.className = "image-lightbox";
   lightbox.setAttribute("aria-label", "Expanded project image");
   lightbox.innerHTML = `
     <button class="lightbox-close" type="button" aria-label="Close expanded image">Close <span aria-hidden="true">×</span></button>
     <figure class="lightbox-figure">
-      <img src="" alt="" decoding="async" />
+      <img alt="" decoding="async" />
       <figcaption></figcaption>
     </figure>`;
   document.body.append(lightbox);
@@ -233,13 +242,14 @@
     window.clearTimeout(lightboxTimer);
     lightboxTimer = window.setTimeout(() => {
       lightbox.close();
-      lightboxImage.src = "";
+      lightboxImage.removeAttribute("src");
       document.body.classList.remove("lightbox-open");
     }, reducedMotion.matches ? 0 : 260);
   }
 
   document.addEventListener("click", (event) => {
     const zoomTarget = event.target.closest("[data-zoom-src]");
+    if (zoomTarget && typeof lightbox.showModal !== "function") { window.location.assign(zoomTarget.dataset.zoomSrc); return; }
     if (zoomTarget) { event.preventDefault(); openLightbox(zoomTarget.dataset.zoomSrc, zoomTarget.dataset.zoomCaption || "Expanded project image"); }
   });
   lightboxClose.addEventListener("click", closeLightbox);
