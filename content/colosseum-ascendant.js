@@ -45,7 +45,7 @@
           <p>Colosseum Ascendant was a team-made 2.5D arena prototype created for the 2026 Global Game Jam theme “Mask”. My focus was the visual direction, character production and a reusable art workflow that could hold together under jam constraints.</p>
         </header>
         <div class="ga-reel">
-          <video controls playsinline preload="metadata" poster="${media.arena1}">
+          <video controls playsinline preload="none" poster="${media.arena1}">
             <source src="${media.demo}" type="video/mp4" />
           </video>
         </div>
