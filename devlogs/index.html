@@ -4,15 +4,52 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090b10">
-<meta name="description" content="Daemon Vuul - Contracts — a procedural bounty hunting sandbox and technical art development project.">
-<title>Daemon Vuul - Contracts — Current Project</title>
+<meta name="description" content="Daemon Vuul: independent Unreal Engine technical art R&amp;D in procedural environments and stylised rendering.">
+<title>Daemon Vuul — 2027 Technical Art Roadmap</title>
 <link rel="stylesheet" href="../styles.css?v=12">
 <link rel="stylesheet" href="./pcg.css?v=4">
 <script src="../site.js?v=14" defer>
 </script>
 <script src="./pcg.js?v=3" defer>
 </script>
-<link rel="canonical" href="https://andcns.github.io/devlogs/"></head>
+<link rel="canonical" href="https://andcns.github.io/devlogs/">
+<style>
+  .vuul-hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.65fr);align-items:center;gap:clamp(24px,6vw,88px)}
+  .vuul-lead>h1{font-family:var(--display);font-size:clamp(2.8rem,7.5vw,7.2rem);line-height:.94;letter-spacing:-.065em;margin:.22em 0 .25em}
+  .vuul-lead>p:not(.technical-label),.vuul-doc>p:not(.technical-label){max-width:63ch;color:var(--paper-soft)}
+  .vuul-lead .vuul-deck{font-size:clamp(1.18rem,2.4vw,1.8rem);color:var(--paper)!important;line-height:1.35}
+  .vuul-poster{margin:0;max-width:350px;justify-self:end}
+  .vuul-poster img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+  .vuul-poster figcaption,.vuul-milestone summary span{color:var(--muted);font: .72rem/1.35 ui-monospace,monospace;margin-top:10px}
+  .vuul-jumps{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+  .vuul-jumps a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:1px solid var(--line-strong);border-radius:6px;color:var(--paper);font-size:.84rem}
+  .vuul-jumps a:hover{color:var(--copper-bright);border-color:var(--copper)}
+  .vuul-pillars{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:16px}
+  .vuul-panel{padding:clamp(18px,3.2vw,38px);border:1px solid var(--line);border-radius:8px;background:var(--ink-raised)}
+  .vuul-primary{border-top:2px solid var(--copper-bright);background:radial-gradient(ellipse at 90% 0%,rgba(194,138,86,.12),transparent 58%),var(--ink-raised)}
+  .vuul-panel h3,.vuul-doc h2{font-family:var(--display);font-size:clamp(1.46rem,3.1vw,2.5rem);line-height:1.1;letter-spacing:-.035em;margin:12px 0}
+  .vuul-panel li,.vuul-panel>p:not(.technical-label),.vuul-milestone>p{color:var(--paper-soft)}
+  .vuul-panel ul{padding-left:1.15em}.vuul-panel li+li{margin-top:.45em}
+  .vuul-aside{border-top:1px solid var(--line);margin:20px 0 0;padding-top:16px;font-size:.92rem}
+  .vuul-method{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0}
+  .vuul-method li{border-top:1px solid var(--line-strong);padding:16px 0}
+  .vuul-method strong,.vuul-method span{display:block}
+  .vuul-method span{color:var(--paper-soft);margin-top:6px}
+  .vuul-log{border-top:1px solid var(--line)}
+  .vuul-milestone{border-bottom:1px solid var(--line);padding:0 clamp(4px,2vw,20px)}
+  .vuul-milestone summary{cursor:pointer;min-height:52px;padding:15px 0;font-weight:650;overflow-wrap:anywhere}
+  .vuul-milestone summary span{display:inline-block;margin:0 0 0 .5em;text-transform:uppercase}
+  .vuul-milestone>p{max-width:68ch;margin:0 0 18px}
+  .vuul-video{display:block;width:100%;height:auto;aspect-ratio:16/9;border:0}
+  .vuul-jumps a:focus-visible,.vuul-milestone summary:focus-visible{outline:2px solid var(--copper-bright);outline-offset:3px}
+  #roadmap,#method,#milestones,#documentation{scroll-margin-top:96px}
+  @media(max-width:720px){
+    .vuul-hero,.vuul-pillars,.vuul-method{grid-template-columns:minmax(0,1fr)}
+    .vuul-poster{justify-self:start;max-width:min(100%,255px)}
+    .vuul-method{gap:4px}
+  }
+</style>
+</head>
 <body>
 <header class="site-header">
 <a class="brand" href="../" aria-label="Return to portfolio">
@@ -36,10 +73,97 @@
 </nav>
 </header>
 <main>
-<section class="page-intro shell" aria-labelledby="contracts-title"><p class="technical-label">Current work / Coming soon</p><div class="page-intro-grid"><h1 id="contracts-title">Daemon Vuul <em>- Contracts</em></h1><p>A procedural bounty hunting sandbox.</p></div></section>
-<section class="shell" aria-label="Project at a glance"><div class="pcg-overview"><div><span class="technical-label">Engine</span><strong>Unreal Engine</strong></div><div><span class="technical-label">Focus</span><strong>Unreal PCG learning · Stylised rendering</strong></div><div><span class="technical-label">Development</span><strong>Planned January 2027</strong></div></div></section>
-<section class="section shell" aria-labelledby="vision"><header class="section-header pcg-log-header"><div><p class="technical-label">Project / Vision</p><h2 id="vision">Different contracts. Different approaches.</h2></div><p class="section-note">A third-person sci-fi bounty hunting game built around procedural missions and player choice.</p></header><div class="vision-layout" style="display:flex;flex-wrap:wrap;align-items:flex-start;gap:32px"><div style="flex:1 1 300px;min-width:0"><p>Daemon Vuul is a narrative-driven, third-person sci-fi bounty hunting game. Travel between planets as a veteran mercenary, gathering intel, preparing equipment and taking on procedural contracts through stealth or fast, tactical combat.</p><p>My technical focus is Unreal PCG, cel shading and manga-inspired rendering, with the aim of building a short, completable prototype.</p></div><figure style="flex:0 1 340px;max-width:100%;margin:0"><img src="../assets/daemon-vuul-poster.webp" alt="Early Daemon Vuul concept poster" width="740" height="1040" style="display:block;width:100%;height:auto;border-radius:8px"></figure></div></section>
-<section class="section shell" aria-labelledby="roadmap"><header class="section-header pcg-log-header"><div><p class="technical-label">Development / Planned milestones</p><h2 id="roadmap">Roadmap</h2></div><p class="section-note">An iterative roadmap, not a release schedule.</p></header><div class="pcg-entries"><article class="pcg-entry" style="padding:22px 0"><p class="technical-label">01 / Planned</p><h3 style="margin:8px 0">Core prototype</h3><p style="color:var(--paper-soft)">Greybox a playable contract with movement, stealth, combat and target interaction.</p></article><article class="pcg-entry" style="padding:22px 0"><p class="technical-label">02 / Planned</p><h3 style="margin:8px 0">Procedural contracts</h3><p style="color:var(--paper-soft)">Build and test PCG environments, mission constraints and reproducible variation.</p></article><article class="pcg-entry" style="padding:22px 0"><p class="technical-label">03 / Planned</p><h3 style="margin:8px 0">Visual development</h3><p style="color:var(--paper-soft)">Develop adjustable cel shading, outlines and stylised environment art; explore manga-inspired cinematic effects.</p></article><article class="pcg-entry" style="padding:22px 0"><p class="technical-label">04 / Planned</p><h3 style="margin:8px 0">Playable experience</h3><p style="color:var(--paper-soft)">Connect the systems into a short, completable prototype. Target: approximately one year of development.</p></article></div></section>
+<section class="section shell vuul-hero" id="vision" aria-labelledby="contracts-title">
+  <div class="vuul-lead">
+    <p class="technical-label">Current project / Technical art R&amp;D</p>
+    <h1 id="contracts-title">Daemon Vuul</h1>
+    <p class="vuul-deck">Procedural environments and stylised rendering in Unreal Engine.</p>
+    <p>Daemon Vuul is my long-term stylised science-fiction universe. It gives my independent technical art research a visual direction and a set of real design constraints.</p>
+    <p>My 2027 goal is to develop professional skills as a Technical Artist specialising in PCG and shaders. The work is about building, testing and documenting two frameworks, not producing a playable game.</p>
+    <nav class="vuul-jumps" aria-label="On this page">
+      <a href="#roadmap">Roadmap</a><a href="#milestones">Milestones</a><a href="#documentation">Devlogs</a>
+    </nav>
+  </div>
+  <figure class="vuul-poster">
+    <img src="../assets/daemon-vuul-poster.webp" alt="Early Daemon Vuul science-fiction concept poster" width="740" height="1040" decoding="async">
+    <figcaption>Early concept artwork, not an in-engine render.</figcaption>
+  </figure>
+</section>
+
+<section class="section shell" aria-labelledby="roadmap">
+  <header class="section-header pcg-log-header">
+    <div><p class="technical-label">2027 / Planned development</p><h2 id="roadmap">Technical roadmap</h2></div>
+    <p class="section-note">Two flagship projects: a production-ready environment framework and a distinctive, configurable rendering framework.</p>
+  </header>
+  <div class="vuul-pillars">
+    <article class="vuul-panel vuul-primary" aria-labelledby="vuul-pcg">
+      <p class="technical-label">01 / Primary specialisation</p>
+      <h3 id="vuul-pcg">Procedural Environment Framework</h3>
+      <p>Build modular environments with placement rules that respond to their surroundings and results that can be reproduced from the same inputs and seed.</p>
+      <ul>
+        <li>Modular generation, deterministic seeds and spatial reasoning.</li>
+        <li>Contextual asset placement, artist-friendly controls and configurable parameters.</li>
+        <li>Debug views, measured profiling and optimisation.</li>
+        <li>Reusable modules with documented inputs, outputs and constraints.</li>
+      </ul>
+      <p class="vuul-aside"><strong>Potential test cases:</strong> modular interiors for a mercenary mothership and a sparse, Western-inspired extraterrestrial landscape.</p>
+    </article>
+    <article class="vuul-panel" aria-labelledby="vuul-rendering">
+      <p class="technical-label">02 / Secondary specialisation</p>
+      <h3 id="vuul-rendering">Stylised Rendering Framework</h3>
+      <p>Develop nuanced, anime-inspired cel shading that stays visually consistent across characters, props and environments.</p>
+      <ul>
+        <li>Responsive outlines for characters and environments.</li>
+        <li>Configurable lighting and shading controls, with material-specific behaviour.</li>
+        <li>Rendering performance measured alongside visual quality.</li>
+      </ul>
+      <p class="vuul-aside"><strong>Optional extensions:</strong> anime-inspired VFX, manga-style rendering and cinematic presentation.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section shell" aria-labelledby="method">
+  <header class="section-header pcg-log-header">
+    <div><p class="technical-label">Supporting disciplines</p><h2 id="method">Development method</h2></div>
+    <p class="section-note">Formal development begins in December 2026 and continues throughout 2027.</p>
+  </header>
+  <ol class="vuul-method">
+    <li><strong>Define the rule</strong><span>Use mathematical foundations and computational thinking to define inputs, constraints and expected results.</span></li>
+    <li><strong>Build and test</strong><span>Implement independently in Unreal Engine, test edge cases and debug with practical experiments.</span></li>
+    <li><strong>Refine for artists</strong><span>Make controls usable, document decisions and measure performance where it matters.</span></li>
+  </ol>
+</section>
+
+<section class="section shell" aria-labelledby="milestones">
+  <header class="section-header pcg-log-header">
+    <div><p class="technical-label">Technical evidence</p><h2 id="milestones">Development milestones</h2></div>
+    <p class="section-note">Milestones will be published individually as there is something demonstrable, rather than waiting for both frameworks to be finished.</p>
+  </header>
+  <div class="vuul-log">
+    <details class="vuul-milestone">
+      <summary>Procedural environment milestones <span>Planned</span></summary>
+      <p>Evaluate a small environment test for repeatable generation, readable debug output and controls an artist can use without editing the graph.</p>
+    </details>
+    <details class="vuul-milestone">
+      <summary>Stylised rendering milestones <span>Planned</span></summary>
+      <p>Evaluate adjustable shading and outlines across different assets and lighting conditions before extending the effect set.</p>
+    </details>
+    <!-- Add each published milestone as a new .vuul-milestone details block.
+         Use a unique id and put the title, date and Published status in its summary.
+         In the body, include demonstrated results, annotated graphs, artist controls,
+         implementation challenges and solutions, and measurements with test conditions.
+         Add only available evidence. Use .vuul-video for a titled, lazy video embed. -->
+  </div>
+</section>
+
+<section class="section shell" aria-labelledby="documentation">
+  <div class="vuul-panel vuul-doc">
+    <p class="technical-label">Development documentation</p>
+    <h2 id="documentation">Camp n Tale</h2>
+    <p>Camp n Tale is the creative identity under which I document this work through monthly devlogs and technical breakdowns. The focus is on what I built, why I made each decision and what testing revealed.</p>
+    <!-- Add published devlogs as dated links here; embed video only once it is available. -->
+  </div>
+</section>
 </main>
 <footer class="site-footer shell">
 <span>Andrei-Constantin Purcăreață</span>
