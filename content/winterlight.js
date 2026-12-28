@@ -45,9 +45,7 @@
   const loopVideo = (src, poster, label, className = "") => `
     <div class="wl-video-frame ${className}">
       <p class="technical-label">${label}</p>
-      <video data-wl-loop muted loop playsinline webkit-playsinline preload="none" poster="${poster}">
-        <source data-src="${src}" type="video/mp4" />
-      </video>
+      <video controls muted loop playsinline preload="none" poster="${poster}" src="${src}" aria-label="${label}"></video>
     </div>`;
 
   const caseStudyHtml = `
@@ -323,70 +321,12 @@
     </div>`;
 
   function heroVideoMarkup() {
-    return `<video class="wl-dialog-video" controls playsinline preload="none" poster="${media.gameplayPoster}" aria-label="Project Winterlight trailer">
-      <source src="${media.gameplay}" type="video/mp4" />
-    </video>`;
+    return `<video class="wl-dialog-video" controls playsinline preload="none" poster="${media.gameplayPoster}" src="${media.gameplay}" aria-label="Project Winterlight trailer"></video>`;
   }
 
-  const saveData = navigator.connection?.saveData === true;
-  const observed = new Set();
-  const videoObserver = typeof IntersectionObserver === "function" ? new IntersectionObserver(entries => {
-    for (const {target, isIntersecting, intersectionRatio} of entries) {
-      if (isIntersecting && intersectionRatio >= .12) prepareAutoplayVideo(target);
-      else target.pause();
-    }
-  }, {threshold: [0, .12]}) : {observe(){},unobserve(){}};
-
-  function observeVideo(video) {
-    if (!video || observed.has(video)) return;
-    video.controls = true;
-    if (reducedMotion.matches || saveData || typeof IntersectionObserver !== "function") {
-      const source = video.querySelector("source[data-src]");
-      if (source && !source.hasAttribute("src")) source.src = source.dataset.src;
-      return;
-    }
-    observed.add(video);
-    videoObserver.observe(video);
-  }
-
-  function prepareAutoplayVideo(video) {
-    if (!video || reducedMotion.matches || saveData || document.hidden) return;
-    const dialog = document.querySelector("#project-dialog");
-    if (video.closest("dialog") ? !dialog?.open : dialog?.open) return;
-    video.muted = true;
-    video.defaultMuted = true;
-    const source = video.querySelector("source[data-src]");
-    if (source && !source.hasAttribute("src")) {
-      source.src = source.dataset.src;
-      video.load();
-    }
-    if (video.paused) video.play()?.catch(() => {});
-  }
-
-  function retryVisibleVideos() {
-    for (const video of observed) {
-      if (!video.isConnected) {
-        videoObserver.unobserve(video);
-        observed.delete(video);
-        continue;
-      }
-      const r = video.getBoundingClientRect();
-      const visible = r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth;
-      if (visible) prepareAutoplayVideo(video);
-      else video.pause();
-    }
-  }
-
-  function setupLoopVideos(scope) {
-    scope.querySelectorAll("video[data-wl-loop]").forEach(observeVideo);
-  }
-
-  document.addEventListener("click", retryVisibleVideos, {passive:true});
-  window.addEventListener("pageshow", retryVisibleVideos);
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) observed.forEach(video => video.pause());
-    else retryVisibleVideos();
-  });
+  // Explicit playback keeps large clips off the network until requested.
+  function setupLoopVideos() {}
+  function retryVisibleVideos() {}
 
   function restoreDefaultPlaceholder(host) {
     if (!host) return;

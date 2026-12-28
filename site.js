@@ -138,6 +138,11 @@
       if (dialog.open) dialog.close();
       document.body.classList.remove("dialog-open");
       dialogScroll.scrollTop = 0;
+      // Release detached media and iframes instead of retaining the previous case study.
+      dialog.querySelectorAll("video").forEach(video => video.pause());
+      document.querySelector("#dialog-hero")?.replaceChildren();
+      const host = dialog.querySelector(".dialog-content > .dialog-placeholder, .dialog-content > [class*=\"case-study-host\"]");
+      if (host) { host.className = "dialog-placeholder"; host.replaceChildren(); }
     }, reducedMotion.matches ? 0 : 500);
 
     if (updateHistory) {
@@ -192,6 +197,31 @@
       nav.classList.remove("site-nav-open");
     });
   }
+
+  // Native video sources must be available as soon as the user presses Play.
+  // No preloading of large files; give a direct link if a browser cannot decode or load a clip.
+  document.addEventListener("error", event => {
+    const video = event.target instanceof HTMLVideoElement ? event.target :
+      event.target instanceof HTMLSourceElement ? event.target.closest("video") : null;
+    if (!video || !video.isConnected || video.dataset.fallbackShown) return;
+    const source = video.currentSrc || video.getAttribute("src") || video.querySelector("source")?.getAttribute("src");
+    if (!source) return;
+    video.dataset.fallbackShown = "true";
+    const link = document.createElement("a");
+    link.className = "media-fallback";
+    link.href = source;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = "Video unavailable in this player — open the MP4 directly ↗";
+    if (video.parentElement?.id === "dialog-hero") {
+      link.style.position = "absolute"; link.style.bottom = "8px"; link.style.left = "8px";
+      link.style.background = "#090b10"; link.style.zIndex = "3";
+    }
+    video.after(link);
+  }, true);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) document.querySelectorAll("video").forEach(video => video.pause());
+  });
 
   // Lightweight pages (About / Current Project) do not need a dialog/lightbox tree.
   // Only initialise the lightbox when zoomable media is actually present.

@@ -143,7 +143,7 @@
 
   function patchProjects() {
     patchHomepage();
-    patchCardAffordances();
+    // Card affordances are authored in the static homepage markup.
     patchWinterlight(document.querySelector(".wl-case-study:not(.rr-case-study)"));
     patchRay(document.querySelector(".rd-case-study"));
     patchCyber(document.querySelector(".cs-case-study"));

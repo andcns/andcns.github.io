@@ -1,16 +1,5 @@
 window.PORTFOLIO_CONTENT = {
   selectedWork: [
-{
-  "slug": "a-random-road-home",
-  "title": "A Random Road Home",
-  "label": "Game Off 2026 · Technical art · AI-assisted procedural generation",
-  "role": "Project lead · Art direction · Procedural design",
-  "tools": "Unreal Engine 5.8 · Blueprints · Blender",
-  "outcome": "Game Off 2026 · Playable prototype",
-  "summary": "A non-combat adventure through 1990s rural Romania, shifting from a seeded strategy board to a third-person graveyard puzzle. I led art direction and procedural system design, with extensive AI-assisted implementation.",
-  "image": "./assets/images/romanian-pcg/graveyard-gameplay.png",
-  "featured": true
-},
     {
       slug: "project-winterlight",
       title: "Project Winterlight",
@@ -22,6 +11,17 @@ window.PORTFOLIO_CONTENT = {
       image: "./assets/images/winterlight/cover.webp",
       featured: true
     },
+{
+  "slug": "a-random-road-home",
+  "title": "A Random Road Home",
+  "label": "Game Off 2026 · Technical art · AI-assisted procedural generation",
+  "role": "Project lead · Art direction · Procedural design",
+  "tools": "Unreal Engine 5.8 · Blueprints · Blender",
+  "outcome": "Game Off 2026 · Playable prototype",
+  "summary": "A non-combat adventure through 1990s rural Romania, shifting from a seeded strategy board to a third-person graveyard puzzle. I led art direction and procedural system design, with extensive AI-assisted implementation.",
+  "image": "./assets/images/romanian-pcg/graveyard-gameplay.png",
+  "featured": false
+},
     {
       slug: "colosseum-ascendant",
       title: "Colosseum Ascendant",
@@ -31,7 +31,7 @@ window.PORTFOLIO_CONTENT = {
       outcome: "Playable team prototype · Module grade 85",
       summary: "A PSX-inspired 2.5D arena prototype where I led the visual direction, authored four low-poly character variants and used reusable/procedural workflows to speed up production.",
       image: "./assets/images/colosseum/card.webp",
-      featured: true
+      featured: false
     }
   ],
   otherWork: []
