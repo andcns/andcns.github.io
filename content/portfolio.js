@@ -19,7 +19,7 @@ window.PORTFOLIO_CONTENT = {
   "tools": "Unreal Engine 5.8 · Blueprints · Blender",
   "outcome": "Game Off 2026 · Playable prototype",
   "summary": "A non-combat adventure through 1990s rural Romania, shifting from a seeded strategy board to a third-person graveyard puzzle. I led art direction and procedural system design, with extensive AI-assisted implementation.",
-  "image": "./assets/images/romanian-pcg/playable-board-seed.png",
+  "image": "./assets/images/romanian-pcg/board-cover.webp",
   "featured": false
 },
     {
