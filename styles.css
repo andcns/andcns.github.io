@@ -1706,3 +1706,14 @@ video{background:#090b10}
  .portfolio-home .card-outcome{font-size:.81rem}
  .portfolio-home .card-comparison-view>span{top:6px;left:6px;padding:4px 6px;font-size:.56rem}
 }
+
+/* Preserve full compositions rather than slicing character heads or board edges. */
+.portfolio-home .selected-grid .selected-card[data-project="colosseum-ascendant"] .card-media{background:#000}
+.portfolio-home .selected-grid .selected-card[data-project="colosseum-ascendant"] .card-media img{object-fit:contain}
+.portfolio-home .selected-grid .selected-card[data-project="a-random-road-home"] .card-media img{object-position:center;object-fit:contain}
+@media(min-width:861px){
+ .portfolio-home .selected-grid .selected-card:not(.selected-card-featured){grid-template-columns:minmax(0,65%) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+ .portfolio-home .selected-grid .selected-card:not(.selected-card-featured) .card-copy{justify-content:center;gap:12px;padding:clamp(18px,2.3vw,34px)}
+ .portfolio-home .selected-grid .selected-card:not(.selected-card-featured) .card-copy strong{font-size:clamp(1.6rem,2.8vw,3rem)}
+ .portfolio-home .selected-grid .selected-card:not(.selected-card-featured) .card-link{margin-top:10px}
+}
