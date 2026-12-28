@@ -61,7 +61,7 @@
   letter-spacing: 0.08em;
 }
 
-.wl-section-head h3 {
+.wl-section-head h3, .wl-section-head h2 {
   margin: 8px 0 0;
   font-size: clamp(2.25rem, 4.8vw, 4.9rem);
   letter-spacing: -0.045em;
@@ -321,7 +321,7 @@
   background: var(--ink-raised);
 }
 
-.wl-ownership-card h4 {
+.wl-ownership-card h4, .wl-ownership-card h3 {
   margin: 8px 0 18px;
   font-family: var(--display);
   font-size: clamp(1.6rem, 2.6vw, 2.5rem);
@@ -426,7 +426,7 @@
   border-top: 2px solid var(--violet);
 }
 
-.wl-ps-card h4 {
+.wl-ps-card h4, .wl-ps-card h3 {
   margin: 7px 0 10px;
   font-family: var(--display);
   font-size: 1.55rem;
@@ -491,7 +491,7 @@
   background: var(--ink-raised);
 }
 
-.wl-ammo-copy h4 {
+.wl-ammo-copy h4, .wl-ammo-copy h3 {
   margin: 8px 0 18px;
   font-family: var(--display);
   font-size: clamp(1.8rem, 3vw, 3rem);

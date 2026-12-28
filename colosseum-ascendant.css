@@ -17,7 +17,7 @@
   margin-bottom: clamp(34px, 5vw, 62px);
 }
 .ga-index { margin: 2px 0 0; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .72rem; letter-spacing: .08em; }
-.ga-section-head h3 { margin: 8px 0 0; font-size: clamp(2.25rem, 4.8vw, 4.9rem); letter-spacing: -.045em; }
+.ga-section-head h3, .ga-section-head h2 { margin: 8px 0 0; font-size: clamp(2.25rem, 4.8vw, 4.9rem); letter-spacing: -.045em; }
 .ga-section-head > p:last-child { margin: 4px 0 0; color: var(--paper-soft); font-size: .98rem; }
 .ga-hero-image img { object-position: 50% 38%; background: #050608; }
 .ga-reel { margin-left: 74px; border: 1px solid var(--line); background: #050608; }
@@ -32,7 +32,7 @@
 .ga-character-feature { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); gap: 12px; margin-left: 74px; }
 .ga-character-feature .zoomable-image { min-height: 520px; }
 .ga-copy-card { padding: clamp(24px, 3.2vw, 38px); border: 1px solid var(--line); background: var(--ink-raised); }
-.ga-copy-card h4 { margin: 8px 0 18px; font-family: var(--display); font-size: clamp(1.55rem, 2.55vw, 2.45rem); line-height: 1.05; }
+.ga-copy-card h4, .ga-copy-card h3 { margin: 8px 0 18px; font-family: var(--display); font-size: clamp(1.55rem, 2.55vw, 2.45rem); line-height: 1.05; }
 .ga-copy-card p, .ga-copy-card li { color: var(--paper-soft); }
 .ga-copy-card ul { margin: 18px 0 0; padding-left: 1.2rem; }
 .ga-copy-card li + li { margin-top: 8px; }
@@ -48,7 +48,7 @@
 .ga-pending-panel::before { content: ""; position: absolute; inset: 10% 8%; background-image: linear-gradient(rgba(230,106,82,.17) 1px, transparent 1px), linear-gradient(90deg, rgba(229,184,92,.12) 1px, transparent 1px); background-size: 42px 42px; mask-image: linear-gradient(to bottom, transparent, #000 25%, #000 80%, transparent); }
 .ga-pending-panel::after { content: "NODE GRAPH / RECONSTRUCTION PENDING"; position: absolute; top: 28px; left: 30px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .68rem; letter-spacing: .1em; }
 .ga-pending-panel > * { position: relative; z-index: 1; }
-.ga-pending-panel h4 { margin: 8px 0 12px; font-family: var(--display); font-size: clamp(2rem, 4vw, 3.8rem); letter-spacing: -.04em; }
+.ga-pending-panel h4, .ga-pending-panel h3 { margin: 8px 0 12px; font-family: var(--display); font-size: clamp(2rem, 4vw, 3.8rem); letter-spacing: -.04em; }
 .ga-pending-panel p { max-width: 620px; color: var(--paper-soft); }
 .ga-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0 0 74px; }
 .ga-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); background: var(--ink-raised); color: var(--paper); text-decoration: none; }
@@ -57,7 +57,7 @@
 .ga-reflection-grid article { padding: clamp(24px, 3.2vw, 38px); border: 1px solid var(--line); background: var(--ink-raised); }
 .ga-reflection-grid article:first-child { border-top: 2px solid var(--ga-red); }
 .ga-reflection-grid article:last-child { border-top: 2px solid var(--ga-gold); }
-.ga-reflection-grid h4 { margin: 8px 0 18px; font-family: var(--display); font-size: clamp(1.55rem, 2.55vw, 2.45rem); line-height: 1.05; }
+.ga-reflection-grid h4, .ga-reflection-grid h3 { margin: 8px 0 18px; font-family: var(--display); font-size: clamp(1.55rem, 2.55vw, 2.45rem); line-height: 1.05; }
 .ga-reflection-grid p { color: var(--paper-soft); }
 
 /* Standalone page shell */

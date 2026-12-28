@@ -56,13 +56,11 @@
   function selectedCard(project, index) {
     const featuredClass = project.featured ? " selected-card-featured" : "";
     const wipClass = project.wip ? " is-wip" : "";
-    const cardNumber = String(index + 1).padStart(2, "0");
     const ariaLabel = project.wip ? `${project.title} — case study in progress` : `Open ${project.title} case study`;
     const actionText = project.wip ? "Case study in progress" : "View case study ↗";
     const inner = `
         <span class="card-media">${projectMedia(project)}</span>
         <span class="card-shade"></span>
-        <span class="card-number">${cardNumber}</span>
         <span class="card-copy">
           <span class="technical-label">${project.label}</span>
           <strong>${project.title}</strong>
@@ -155,13 +153,7 @@
 
   if (selectedGrid && content) {
     if (!selectedGrid.children.length) selectedGrid.innerHTML = content.selectedWork.map(selectedCard).join("");
-    selectedGrid.addEventListener("click", (event) => {
-      const card = event.target.closest("[data-project]");
-      if (card && dialog && typeof dialog.showModal === "function" && !event.defaultPrevented && event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
-        event.preventDefault();
-        openProject(card.dataset.project);
-      }
-    });
+    // Primary case-study links navigate normally; legacy ?project= links remain supported.
   }
 
   if (otherGrid && content) otherGrid.innerHTML = content.otherWork.map(otherCard).join("");

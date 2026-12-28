@@ -8,18 +8,16 @@
     <link rel="canonical" href="https://andcns.github.io/projects/project-winterlight/" />
     <title>Project Winterlight — Andrei-Constantin Purcăreață</title>
     <link rel="stylesheet" href="../../styles.css?v=13" />
-    <style>
-      .crawl-case-study{padding-block:54px 100px;max-width:980px}.crawl-case-study section{padding:34px 0;border-top:1px solid var(--line)}.crawl-case-study h2{font-size:clamp(2rem,5vw,4.5rem);letter-spacing:-.04em}.crawl-case-study h3{font-size:clamp(1.45rem,3vw,2.4rem);margin-bottom:14px}.crawl-case-study p,.crawl-case-study li{color:var(--paper-soft);line-height:1.7}.crawl-case-study strong{color:var(--paper)}.crawl-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0 44px}.crawl-meta div{padding:16px;border:1px solid var(--line);background:var(--ink-raised)}.crawl-meta span{display:block;color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}@media(max-width:720px){.crawl-meta{grid-template-columns:1fr}}
-    </style>
-  <script src="../../site.js?v=15" defer></script></head>
+    <link rel="stylesheet" href="../../winterlight.css?v=3"><style>.wl-standalone{padding-block:48px 90px;max-width:1100px}.wl-standalone h1{font-size:clamp(2.5rem,7vw,5rem)}.wl-standalone .crawl-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0 36px}.crawl-meta div{padding:16px;border:1px solid var(--line);background:var(--ink-raised)}.crawl-meta span{display:block;color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}.wl-standalone .wl-direct-showcase video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#090b10}@media(max-width:720px){.wl-standalone .crawl-meta{grid-template-columns:1fr}}</style>
+  <script src="../../site.js?v=16" defer></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Project Winterlight","url":"https://andcns.github.io/projects/project-winterlight/","description":"Runtime modern-to-retro presentation system in Unity 6 / URP; first-class dissertation (74).","image":"https://andcns.github.io/assets/images/winterlight/cover.webp","author":{"@type":"Person","name":"Andrei-Constantin Purcăreață","url":"https://andcns.github.io/"}}</script></head>
   <body><a class="skip-link" href="#case-study">Skip to case study</a>
     <header class="site-header">
       <a class="brand" href="../../" aria-label="Back to portfolio">
-        <span class="brand-copy"><span class="brand-name">Andrei-Constantin</span><span class="brand-role">Technical Artist · PCG</span></span>
+        <span class="brand-mark"><img src="../../assets/brand/logo-transparent.webp" alt=""></span><span class="brand-copy"><span class="brand-name">Andrei-Constantin</span><span class="brand-role">Technical Artist · PCG</span></span>
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button><nav class="site-nav" id="site-nav" aria-label="Project navigation"><a href="../../">Portfolio</a><a class="nav-cv" href="../../assets/files/Andrei-Purcareata-CV.pdf">CV ↗</a></nav>
     </header>
-    <main id="case-study" class="shell crawl-case-study">
+    <main id="case-study" class="shell wl-standalone">
       <p class="technical-label">Technical art · Runtime style system</p>
       <h1>Project Winterlight</h1>
       <p class="intro-summary">A controlled FPS prototype built around a runtime transition between modern 3D and 1990s-inspired presentation while the gameplay state stays consistent.</p>
@@ -29,78 +27,398 @@
         <div><span>Outcome</span><strong>74 · First-class dissertation · Digital Shark Expo nominee</strong></div>
       </div>
 
-      <div class="wl-direct-showcase" style="margin:0 0 36px">
-        <video controls playsinline preload="none" poster="../../assets/images/winterlight/gameplay-poster.webp" src="../../assets/images/winterlight/gameplay-60s.mp4" aria-label="Project Winterlight gameplay trailer" style="display:block;width:100%;aspect-ratio:16/9;object-fit:contain"></video>
-        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px">
-          <figure style="margin:0"><img src="../../assets/images/winterlight/ingame-modern-arena.webp" alt="Modern 3D gameplay presentation" width="1920" height="1080" style="width:100%;height:auto"><figcaption>Modern presentation</figcaption></figure>
-          <figure style="margin:0"><img src="../../assets/images/winterlight/ingame-retro-arena.webp" alt="Retro billboard gameplay presentation" width="1920" height="1080" style="width:100%;height:auto"><figcaption>Retro presentation</figcaption></figure>
+      <div class="wl-direct-showcase"><video controls playsinline preload="none" poster="../../assets/images/winterlight/gameplay-poster.webp" src="../../assets/images/winterlight/gameplay-60s.mp4" aria-label="Project Winterlight gameplay trailer"></video></div>
+    <div class="wl-case-study">
+
+      <section class="wl-section" aria-labelledby="wl-architecture-title">
+        <header class="wl-section-head">
+          <p class="wl-index">01</p>
+          <div>
+            <p class="technical-label">Technical art / System overview</p>
+            <h2 id="wl-architecture-title">One gameplay state. Two presentation systems.</h2>
+          </div>
+          <p>I approached the problem from the art side first: the modern and retro versions needed to feel like two complete visual states without becoming two different games. A central style state coordinates the presentation layers, while the underlying gameplay stays consistent.</p>
+        </header>
+
+        <div class="wl-architecture" role="img" aria-label="Simplified Winterlight style swap architecture">
+          <div class="wl-arch-chain">
+            <div class="wl-node">
+              <div class="wl-node-title"><span>Trigger</span><i class="wl-socket"></i></div>
+              <div class="wl-node-body"><span>Scripted event</span><span>Debug input</span></div>
+            </div>
+            <div class="wl-arch-arrow">→</div>
+            <div class="wl-node">
+              <div class="wl-node-title"><span>StyleSwapManager</span><i class="wl-socket"></i></div>
+              <div class="wl-node-body"><span class="wl-node-row"><span>State</span><b>Modern / Retro</b></span><span>Blocks overlapping swaps</span></div>
+            </div>
+            <div class="wl-arch-arrow">→</div>
+            <div class="wl-node violet">
+              <div class="wl-node-title"><span>Transition FX</span><i class="wl-socket violet"></i></div>
+              <div class="wl-node-body"><span>Pause registered gameplay</span><span>CRT roll → tear → settle</span><span><b>Midpoint:</b> commit state</span></div>
+            </div>
+            <div class="wl-arch-arrow">→</div>
+            <div class="wl-node violet">
+              <div class="wl-node-title"><span>GlobalStyleSwapEvent</span><i class="wl-socket violet"></i></div>
+              <div class="wl-node-body"><span>ScriptableObject event channel</span><span>Broadcast new presentation state</span></div>
+            </div>
+          </div>
+
+          <div class="wl-arch-listeners">
+            <div class="wl-listener"><strong>Environment</strong><span>Material sets switch while the level geometry remains unchanged.</span></div>
+            <div class="wl-listener"><strong>Enemy visuals</strong><span>3D and billboard representations remain alive; renderers and damage VFX switch.</span></div>
+            <div class="wl-listener"><strong>Player weapon</strong><span>Modern and retro weapon representations respond to the same global state.</span></div>
+            <div class="wl-listener"><strong>HUD</strong><span>Panel art, fonts, face states and crosshair update together.</span></div>
+            <div class="wl-listener"><strong>Audio</strong><span>Mixer snapshots move between clean and deliberately degraded presentation.</span></div>
+          </div>
         </div>
-        <p><a href="../../?project=project-winterlight">Full illustrated case study ↗</a></p>
-      </div>
-      <section>
-        <p class="technical-label">01 · Technical art / System overview</p>
-        <h2>One gameplay state. Two presentation systems.</h2>
-        <p>I approached the problem from the art side first: the modern and retro versions needed to feel like two complete visual states without becoming two different games. A central style state coordinates the presentation layers, while the underlying gameplay stays consistent.</p>
-        <p>The transition is triggered by a scripted event or debug input. StyleSwapManager owns the Modern / Retro state and blocks overlapping swaps. Transition FX briefly pauses registered gameplay systems, plays the CRT roll / tear / settle sequence, commits the new state at one controlled midpoint, then broadcasts the presentation state through a GlobalStyleSwapEvent ScriptableObject event channel.</p>
-        <p>Listeners update the environment material sets, enemy 3D/billboard representation and damage VFX, player weapon presentation, HUD art/fonts/face states/crosshair, and audio mixer snapshots. The level geometry and underlying gameplay remain unchanged.</p>
-        <p><strong>My role:</strong> I approached Winterlight from a 3D art and technical-art perspective: defining how the visual states should behave, authoring the key 3D assets and presentation, and then building the Unity setup needed to make those elements work together in real time. I configured, integrated, tested and debugged the system in-engine, while the C# implementation used AI assistance based on my requirements and system design.</p>
+        <p class="wl-caption">Simplified from the implemented Unity components. The transition effect commits the actual style change at its midpoint, rather than letting each subsystem change independently.</p>
+        <div class="wl-role-note">
+          <p class="technical-label">My role / Technical art</p>
+          <p>I approached Winterlight from a 3D art and technical-art perspective: defining how the visual states should behave, authoring the key 3D assets and presentation, and then building the Unity setup needed to make those elements work together in real time. I configured, integrated, tested and debugged the system in-engine, while the C# implementation used AI assistance based on my requirements and system design.</p>
+        </div>
+
+        <div class="wl-inspector-grid">
+          
+    <button class="zoomable-image " type="button" data-zoom-src="../../assets/images/winterlight/inspector-style-manager.webp" data-zoom-caption="Unity StyleSwapManager inspector" aria-label="Enlarge Unity StyleSwapManager inspector">
+      <img src="../../assets/images/winterlight/inspector-style-manager.webp" alt="Unity StyleSwapManager inspector" loading="lazy" decoding="async" />
+      <span class="zoom-hint" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false">
+          <circle cx="10.5" cy="10.5" r="6.5"></circle>
+          <path d="M15.5 15.5 20 20"></path>
+          <path d="M10.5 7.5v6M7.5 10.5h6"></path>
+        </svg>
+        <span>Zoom</span>
+      </span>
+    </button>
+          
+    <button class="zoomable-image " type="button" data-zoom-src="../../assets/images/winterlight/inspector-hud.webp" data-zoom-caption="Unity HUD style swap listener inspector" aria-label="Enlarge Unity HUD style swap listener inspector">
+      <img src="../../assets/images/winterlight/inspector-hud.webp" alt="Unity HUD style swap listener inspector" loading="lazy" decoding="async" />
+      <span class="zoom-hint" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false">
+          <circle cx="10.5" cy="10.5" r="6.5"></circle>
+          <path d="M15.5 15.5 20 20"></path>
+          <path d="M10.5 7.5v6M7.5 10.5h6"></path>
+        </svg>
+        <span>Zoom</span>
+      </span>
+    </button>
+          
+    <button class="zoomable-image " type="button" data-zoom-src="../../assets/images/winterlight/inspector-transition.webp" data-zoom-caption="Unity transition FX inspector" aria-label="Enlarge Unity transition FX inspector">
+      <img src="../../assets/images/winterlight/inspector-transition.webp" alt="Unity transition FX inspector" loading="lazy" decoding="async" />
+      <span class="zoom-hint" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false">
+          <circle cx="10.5" cy="10.5" r="6.5"></circle>
+          <path d="M15.5 15.5 20 20"></path>
+          <path d="M10.5 7.5v6M7.5 10.5h6"></path>
+        </svg>
+        <span>Zoom</span>
+      </span>
+    </button>
+        </div>
       </section>
 
-      <section>
-        <p class="technical-label">02 · 3D art / Authorship</p>
-        <h2>Built as an artist. Systematised as technical art.</h2>
-        <p>My starting point on Winterlight was 3D art. The weapon, enemy, retro presentation and visual direction are the foundation of the project; the technical work grew out of needing those authored assets to behave as one controlled real-time system.</p>
-        <h3>Authored / directed by me</h3>
-        <ul>
-          <li>Khronovik player weapon: modelling, UVs, baking, texturing and Unity implementation.</li>
-          <li>Enemy visual design, 3D asset and retro billboard representation.</li>
-          <li>Level layout, HUD presentation, visual direction and transition timing.</li>
-          <li>Technical-art system design: defining how each visual state should behave and how the presentation layers should respond together.</li>
-          <li>Unity integration, combat configuration, testing and technical debugging.</li>
-          <li>Research design, playtesting, IEQ processing and evaluation.</li>
-        </ul>
-        <h3>External / assisted resources</h3>
-        <ul>
-          <li>Environment surface materials came from a licensed paid PBR material library; I built and dressed the playable space around the research requirements.</li>
-          <li>The CRT post-process was a commercial shader asset that I integrated and tuned as part of the retro presentation.</li>
-          <li>All sound effects were sourced from Pixabay.</li>
-          <li>Original music was produced by Vlad Popescu under my direction.</li>
-          <li>C# implementation used AI-assisted coding based on my system design and requirements.</li>
-        </ul>
+
+      <section class="wl-section" aria-labelledby="wl-owned-title">
+        <header class="wl-section-head">
+          <p class="wl-index">02</p>
+          <div>
+            <p class="technical-label">3D art / Authorship</p>
+            <h2 id="wl-owned-title">Built as an artist. Systematised as technical art.</h2>
+          </div>
+          <p>My starting point on Winterlight was 3D art. The weapon, enemy, retro presentation and visual direction are the foundation of the project; the technical work grew out of needing those authored assets to behave as one controlled real-time system.</p>
+        </header>
+
+        <div class="wl-ownership-grid">
+          <article class="wl-ownership-card">
+            <p class="technical-label">Authored / Directed by me</p>
+            <h3>Core project ownership</h3>
+            <ul>
+              <li>Khronovik player weapon: modelling, UVs, baking, texturing and Unity implementation.</li>
+              <li>Enemy visual design, 3D asset and retro billboard representation.</li>
+              <li>Level layout, HUD presentation, visual direction and transition timing.</li>
+              <li>Technical-art system design: defining how each visual state should behave and how the presentation layers should respond together.</li>
+              <li>Unity integration, combat configuration, testing and technical debugging.</li>
+              <li>Research design, playtesting, IEQ processing and evaluation.</li>
+            </ul>
+          </article>
+
+          <article class="wl-ownership-card wl-disclosure">
+            <p class="technical-label">External / Assisted resources</p>
+            <h3>Transparent production notes</h3>
+            <ul>
+              <li>Environment surface materials came from a licensed paid PBR material library; I built and dressed the playable space around the research requirements.</li>
+              <li>The CRT post-process was a commercial shader asset that I integrated and tuned as part of the retro presentation.</li>
+              <li>All sound effects were sourced from Pixabay.</li>
+              <li>Original music was produced by a professional music producer under my direction.</li>
+              <li>C# implementation used AI-assisted coding based on my system design and requirements. My role was to define the behaviour, author the visual content, configure and integrate the systems in Unity, then test, debug and iterate them.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="wl-gun-showcase" aria-label="Khronovik weapon asset showcase">
+          
+    <button class="zoomable-image wl-gun-main" type="button" data-zoom-src="../../assets/images/winterlight/gun-modern.webp" data-zoom-caption="Khronovik final PBR weapon asset" aria-label="Enlarge Khronovik final PBR weapon asset">
+      <img src="../../assets/images/winterlight/gun-modern.webp" alt="Khronovik final PBR weapon asset" loading="lazy" decoding="async" />
+      <span class="zoom-hint" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false">
+          <circle cx="10.5" cy="10.5" r="6.5"></circle>
+          <path d="M15.5 15.5 20 20"></path>
+          <path d="M10.5 7.5v6M7.5 10.5h6"></path>
+        </svg>
+        <span>Zoom</span>
+      </span>
+    </button>
+          <div class="wl-wire-pair">
+            <figure>
+              
+    <button class="zoomable-image " type="button" data-zoom-src="../../assets/images/winterlight/gun-wire-modern.webp" data-zoom-caption="Khronovik modern weapon topology view" aria-label="Enlarge Khronovik modern weapon topology view">
+      <img src="../../assets/images/winterlight/gun-wire-modern.webp" alt="Khronovik modern weapon topology view" loading="lazy" decoding="async" />
+      <span class="zoom-hint" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false">
+          <circle cx="10.5" cy="10.5" r="6.5"></circle>
+          <path d="M15.5 15.5 20 20"></path>
+          <path d="M10.5 7.5v6M7.5 10.5h6"></path>
+        </svg>
+        <span>Zoom</span>
+      </span>
+    </button>
+              <figcaption><span>Modern</span> topology / authored mesh</figcaption>
+            </figure>
+            <figure>
+              
+    <button class="zoomable-image " type="button" data-zoom-src="../../assets/images/winterlight/gun-wire-retro.webp" data-zoom-caption="Khronovik retro weapon topology view" aria-label="Enlarge Khronovik retro weapon topology view">
+      <img src="../../assets/images/winterlight/gun-wire-retro.webp" alt="Khronovik retro weapon topology view" loading="lazy" decoding="async" />
+      <span class="zoom-hint" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false">
+          <circle cx="10.5" cy="10.5" r="6.5"></circle>
+          <path d="M15.5 15.5 20 20"></path>
+          <path d="M10.5 7.5v6M7.5 10.5h6"></path>
+        </svg>
+        <span>Zoom</span>
+      </span>
+    </button>
+              <figcaption><span>Retro</span> presentation topology</figcaption>
+            </figure>
+          </div>
+        </div>
+        <p class="wl-caption">Khronovik was built as the single player-facing weapon platform. The same authored form supports both visual states, while the combat system changes ammunition behaviour and style-specific feedback without replacing the underlying weapon concept.</p>
       </section>
 
-      <section>
-        <p class="technical-label">03 · Research context / Constraint</p>
-        <h2>The research gave the system a constraint.</h2>
-        <p>Winterlight was built for my final-year dissertation. Modern, retro and transition conditions had to remain mechanically comparable, so the visual transformation could be tested without changing the game underneath it.</p>
-        <p>I built three controlled conditions — Modern, Retro and Transition — around the same level, combat rules and enemy behaviour. The experiment used the Immersive Experience Questionnaire (IEQ) with 12 participants, four per condition. Mean IEQ scores were 4.90 for Modern, 5.62 for Transition and 6.06 for Retro.</p>
+      <section class="wl-section" aria-labelledby="wl-context-title">
+        <header class="wl-section-head">
+          <p class="wl-index">03</p>
+          <div>
+            <p class="technical-label">Research context / Constraint</p>
+            <h2 id="wl-context-title">The research gave the system a constraint.</h2>
+          </div>
+          <p>Winterlight was built for my final-year dissertation. The research question gave the technical-art work a clear constraint: modern, retro and transition conditions had to remain mechanically comparable, so the visual transformation could be tested without changing the game underneath it.</p>
+        </header>
+
+        <p class="wl-lead">I built three controlled conditions — Modern, Retro and Transition — around the same level, combat rules and enemy behaviour. The experiment used the Immersive Experience Questionnaire (IEQ). For the portfolio, the research matters mainly because it forced the presentation system to be controlled, repeatable and consistent.</p>
+
+        <div class="wl-research-strip" aria-label="Winterlight research summary">
+          <div class="wl-stat"><span>Participants</span><strong>12</strong><small>4 per condition</small></div>
+          <div class="wl-stat"><span>Modern IEQ</span><strong>4.90</strong><small>Mean immersion</small></div>
+          <div class="wl-stat"><span>Transition IEQ</span><strong>5.62</strong><small>Mean immersion</small></div>
+          <div class="wl-stat"><span>Retro IEQ</span><strong>6.06</strong><small>Mean immersion</small></div>
+        </div>
+
+        <div class="wl-gallery">
+          
+    <button class="zoomable-image wl-gallery-main" type="button" data-zoom-src="../../assets/images/winterlight/ingame-modern-action.webp" data-zoom-caption="Winterlight modern presentation during combat" aria-label="Enlarge Winterlight modern presentation during combat">
+      <img src="../../assets/images/winterlight/ingame-modern-action.webp" alt="Winterlight modern presentation during combat" loading="lazy" decoding="async" />
+      <span class="zoom-hint" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false">
+          <circle cx="10.5" cy="10.5" r="6.5"></circle>
+          <path d="M15.5 15.5 20 20"></path>
+          <path d="M10.5 7.5v6M7.5 10.5h6"></path>
+        </svg>
+        <span>Zoom</span>
+      </span>
+    </button>
+          
+    <button class="zoomable-image wl-gallery-side" type="button" data-zoom-src="../../assets/images/winterlight/ingame-retro-poster.webp" data-zoom-caption="Winterlight retro presentation with CRT degradation" aria-label="Enlarge Winterlight retro presentation with CRT degradation">
+      <img src="../../assets/images/winterlight/ingame-retro-poster.webp" alt="Winterlight retro presentation with CRT degradation" loading="lazy" decoding="async" />
+      <span class="zoom-hint" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false">
+          <circle cx="10.5" cy="10.5" r="6.5"></circle>
+          <path d="M15.5 15.5 20 20"></path>
+          <path d="M10.5 7.5v6M7.5 10.5h6"></path>
+        </svg>
+        <span>Zoom</span>
+      </span>
+    </button>
+          
+    <button class="zoomable-image wl-gallery-wide" type="button" data-zoom-src="../../assets/images/winterlight/ingame-transition.webp" data-zoom-caption="Runtime transition between modern and retro presentation" aria-label="Enlarge Runtime transition between modern and retro presentation">
+      <img src="../../assets/images/winterlight/ingame-transition.webp" alt="Runtime transition between modern and retro presentation" loading="lazy" decoding="async" />
+      <span class="zoom-hint" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false">
+          <circle cx="10.5" cy="10.5" r="6.5"></circle>
+          <path d="M15.5 15.5 20 20"></path>
+          <path d="M10.5 7.5v6M7.5 10.5h6"></path>
+        </svg>
+        <span>Zoom</span>
+      </span>
+    </button>
+        </div>
       </section>
 
-      <section>
-        <p class="technical-label">04 · Problems / Solutions</p>
-        <h2>Keeping two enemies mechanically equivalent.</h2>
-        <p>The modern enemy used skeletal 3D animation while the retro version used billboard sprites. Letting either animation directly own combat timing risked making the two visual conditions play differently.</p>
-        <h3>Gameplay drives presentation</h3>
-        <p>EnemyRangedBrain and RangedAttackModule own navigation and attack state. EnemyVisualAnimatorProxy sends the same parameters to both animators, while EnemyStyleSwapListener controls which renderer and damage VFX are presented.</p>
-        <p>For the system-wide transition, gameplay systems are briefly paused, the CRT/glitch sequence plays, the global state is committed once at the midpoint, and play resumes. This prevents environment, HUD, enemy and audio layers from visibly changing at different times.</p>
-        <p>After a style event, PlayerCombatController waits one frame before caching the style-appropriate shoot module, avoiding a stale module while weapon objects are still applying their new active state.</p>
+
+      <section class="wl-section" aria-labelledby="wl-problems-title">
+        <header class="wl-section-head">
+          <p class="wl-index">04</p>
+          <div>
+            <p class="technical-label">Problems / Solutions</p>
+            <h2 id="wl-problems-title">Keeping two enemies mechanically equivalent.</h2>
+          </div>
+          <p>The modern enemy used skeletal 3D animation while the retro version used billboard sprites. Letting either animation directly own combat timing risked making the two visual conditions play differently.</p>
+        </header>
+
+        <div class="wl-problem-grid">
+          
+    <div class="wl-video-frame ">
+      <p class="technical-label">Retro billboard / Modern 3D</p>
+      <video controls muted loop playsinline preload="none" poster="../../assets/images/winterlight/enemy-poster.webp" src="../../assets/images/winterlight/enemy-sync.mp4" aria-label="Retro billboard / Modern 3D"></video>
+    </div>
+          <div class="wl-problem-copy">
+            <article class="wl-ps-card problem">
+              <p class="technical-label">Problem</p>
+              <h3>Different animation representations</h3>
+              <p>The 3D and sprite controllers did not naturally share identical animation timing. A visual swap could therefore create different attack timing or state feedback.</p>
+            </article>
+            <article class="wl-ps-card solution">
+              <p class="technical-label">Solution</p>
+              <h3>Gameplay drives presentation</h3>
+              <p>EnemyRangedBrain and RangedAttackModule own navigation and attack state. EnemyVisualAnimatorProxy sends the same parameters to both animators, while EnemyStyleSwapListener controls which renderer and damage VFX are presented.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="wl-enemy-flow" role="img" aria-label="Enemy gameplay and presentation separation diagram">
+          <div class="wl-node">
+            <div class="wl-node-title"><span>EnemyRangedBrain</span><i class="wl-socket"></i></div>
+            <div class="wl-node-body"><span>Navigation / chase state</span><span>Attack eligibility</span><span>SetWalking(bool)</span></div>
+          </div>
+          <div class="wl-arch-arrow">→</div>
+          <div class="wl-node violet">
+            <div class="wl-node-title"><span>EnemyVisualAnimatorProxy</span><i class="wl-socket violet"></i></div>
+            <div class="wl-node-body"><span>Drive shared parameters</span><span>Keep both animators ticking</span></div>
+          </div>
+          <div class="wl-arch-arrow">→</div>
+          <div class="wl-node">
+            <div class="wl-node-title"><span>Presentation</span><i class="wl-socket"></i></div>
+            <div class="wl-node-body"><span>Modern skeletal renderer</span><span>Retro billboard renderer</span><span>Style listener selects visible state</span></div>
+          </div>
+        </div>
+
+        <div class="wl-secondary-problems">
+          <article class="wl-ps-card">
+            <p class="technical-label">System-wide transition</p>
+            <h3>Commit at one controlled midpoint</h3>
+            <p>Transition FX briefly pauses registered gameplay systems, plays the CRT/glitch sequence, commits the global state once at the midpoint, then resumes play. That prevents the environment, HUD, enemy and audio layers from visibly changing at different times.</p>
+          </article>
+          <article class="wl-ps-card">
+            <p class="technical-label">Style-specific shooting</p>
+            <h3>Resolve the active module after listeners update</h3>
+            <p>After a style event, PlayerCombatController waits one frame before caching the style-appropriate shoot module. This avoids using a stale module while weapon objects are still applying their new active state.</p>
+          </article>
+        </div>
       </section>
 
-      <section>
-        <p class="technical-label">05 · Combat / Data-driven configuration</p>
-        <h2>Four ammo behaviours, one weapon platform.</h2>
-        <p>Bullet, shell, rocket and plasma configurations share the same player combat flow. Their tuning and audiovisual feedback live in authorable ScriptableObject data rather than four separate weapon implementations.</p>
-        <p>Each AmmoTypeConfig stores combat tuning and presentation data including damage, fire cooldown, modern VFX, retro sprite VFX, SFX, pitch, recoil and cooldown smoke. PlayerCombatController consumes the same configuration regardless of visual state, while the modern and retro shooting modules use style-appropriate presentation.</p>
+
+      <section class="wl-section" aria-labelledby="wl-ammo-title">
+        <header class="wl-section-head">
+          <p class="wl-index">05</p>
+          <div>
+            <p class="technical-label">Combat / Data-driven configuration</p>
+            <h2 id="wl-ammo-title">Four ammo behaviours, one weapon platform.</h2>
+          </div>
+          <p>Bullet, shell, rocket and plasma configurations share the same player combat flow. Their tuning and audiovisual feedback live in authorable ScriptableObject data rather than four separate weapon implementations.</p>
+        </header>
+
+        <div class="wl-ammo-grid">
+          
+    <div class="wl-video-frame ">
+      <p class="technical-label">Modern presentation</p>
+      <video controls muted loop playsinline preload="none" poster="../../assets/images/winterlight/ammo-modern-poster.webp" src="../../assets/images/winterlight/ammo-modern.mp4" aria-label="Modern presentation"></video>
+    </div>
+          
+    <div class="wl-video-frame ">
+      <p class="technical-label">Retro presentation</p>
+      <video controls muted loop playsinline preload="none" poster="../../assets/images/winterlight/ammo-retro-poster.webp" src="../../assets/images/winterlight/ammo-retro.mp4" aria-label="Retro presentation"></video>
+    </div>
+        </div>
+
+        <div class="wl-ammo-detail">
+          
+    <button class="zoomable-image " type="button" data-zoom-src="../../assets/images/winterlight/inspector-ammo.webp" data-zoom-caption="AmmoTypeConfig ScriptableObject inspector" aria-label="Enlarge AmmoTypeConfig ScriptableObject inspector">
+      <img src="../../assets/images/winterlight/inspector-ammo.webp" alt="AmmoTypeConfig ScriptableObject inspector" loading="lazy" decoding="async" />
+      <span class="zoom-hint" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false">
+          <circle cx="10.5" cy="10.5" r="6.5"></circle>
+          <path d="M15.5 15.5 20 20"></path>
+          <path d="M10.5 7.5v6M7.5 10.5h6"></path>
+        </svg>
+        <span>Zoom</span>
+      </span>
+    </button>
+          <article class="wl-ammo-copy">
+            <p class="technical-label">AmmoTypeConfig</p>
+            <h3>Behaviour and feedback in one authoring asset.</h3>
+            <p>Each configuration stores combat tuning and presentation data. PlayerCombatController consumes the same configuration regardless of visual state, while the modern and retro shooting modules use style-appropriate muzzle presentation.</p>
+            <div class="wl-config-list" aria-label="Ammo configuration properties">
+              <span>Damage</span><span>Fire cooldown</span><span>Modern VFX</span><span>Retro sprite VFX</span><span>SFX</span><span>Pitch</span><span>Recoil</span><span>Cooldown smoke</span>
+            </div>
+          </article>
+        </div>
       </section>
 
-      <section>
-        <p class="technical-label">06 · Outcome / Reflection</p>
-        <h2>The transition held together.</h2>
-        <p>The project received a mark of 74 and was nominated for the Digital Shark Expo. The overall ANOVA condition effect was p = .017. The sample was small (n=12) and no post-hoc pairwise tests were conducted, so I treat the statistical result as indicative rather than definitive.</p>
-        <p>Winterlight was the first project where I properly shifted my mindset from visual artist to technical artist. The real-time constraint, combined with the academic research side of the project, forced me to think not just about making art, but about how to build systems around it and turn visual ideas into something the engine could control consistently.</p>
-        <p>By the end of the project I felt I had moved from thinking mainly as a visual artist to thinking much more like a systems designer. I also discovered how satisfying it is to systematise an abstract idea — breaking the problem apart and eventually seeing that idea materialise in real time.</p>
-        <p><a href="https://github.com/andcns/andcns.github.io/releases/latest/download/Project_Winterlight_Win.rar">Download the Windows playable build</a></p>
+
+      <section class="wl-section" aria-labelledby="wl-results-title">
+        <header class="wl-section-head">
+          <p class="wl-index">06</p>
+          <div>
+            <p class="technical-label">Outcome / Reflection</p>
+            <h2 id="wl-results-title">The transition held together.</h2>
+          </div>
+          <p>The research result matters, but the project’s lasting value for me was learning to treat presentation as a controllable system rather than a stack of disconnected effects.</p>
+        </header>
+
+        <div class="wl-result-strip">
+          <div class="wl-stat"><span>Project mark</span><strong>74</strong><small>First-class dissertation mark</small></div>
+          <div class="wl-stat"><span>ANOVA</span><strong>p = .017</strong><small>Overall condition effect</small></div>
+          <div class="wl-stat"><span>Transition mean</span><strong>5.62</strong><small>Closer to Retro than Modern</small></div>
+          <div class="wl-stat"><span>Recognition</span><strong>DSE</strong><small>Digital Shark Expo nominee</small></div>
+        </div>
+        <p class="wl-result-note">The sample was small (n=12) and no post-hoc pairwise tests were conducted, so I treat the statistical result as indicative rather than definitive. Within that limitation, the transition condition did not show the immersion drop I was specifically testing for.</p>
+
+        <div class="wl-takeaway">
+          <p class="technical-label">Personal reflection</p>
+          <blockquote>Winterlight was the first project where I properly shifted my mindset from visual artist to technical artist.</blockquote>
+          <p>What first attracted me to the brief was the contrast between modern and retro graphics. The real-time constraint, combined with the academic research side of the project, forced me to think differently: not just about making art, but about how to build systems around it and how to turn visual ideas into something the engine could control consistently.</p>
+          <p>By the end of the project I felt I had moved from thinking mainly as a visual artist to thinking much more like a systems designer. I also discovered how satisfying it is to systematise an abstract idea — taking something I had never built before, understanding how the engine needed to work, breaking the problem apart and eventually seeing that idea materialise in real time. That is the part of the project that pushed me most strongly towards Technical Art.</p>
+        </div>
+
+        <div class="wl-full-gameplay">
+          <a class="wl-build-download" href="https://github.com/andcns/andcns.github.io/releases/latest/download/Project_Winterlight_Win.rar" download>
+            <span>
+              <strong>Download build here</strong>
+              <small>Windows playable build</small>
+            </span>
+            <span class="wl-build-download-icon" aria-hidden="true">↓</span>
+          </a>
+        </div>
+
+        <div class="wl-credits">
+          <span class="technical-label">Credits</span>
+          <div class="wl-credit-list">
+            <p><strong>Music</strong> — Vlad Popescu, produced under my direction.</p>
+            <p><strong>CRT post-process</strong> — <a href="https://assetstore.unity.com/packages/vfx/shaders/fullscreen-camera-effects/crt-postprocess-for-urp-hdrp-and-built-in-pipelines-310692" target="_blank" rel="noopener noreferrer">CRT Postprocess for URP, HDRP and Built-in Pipelines ↗</a></p>
+            <p><strong>Environment materials</strong> — <a href="https://freepbr.com/" target="_blank" rel="noopener noreferrer">FreePBR.com ↗</a></p>
+            <p><strong>SFX</strong> — Pixabay.</p>
+          </div>
+        </div>
       </section>
-    </main>
-  </body>
+    </div></main>
+  <footer class="site-footer shell"><a href="../../#selected-work">Back to selected work</a><a href="../../portfolio.txt">Plain-text portfolio</a><span>© 2026</span></footer></body>
 </html>

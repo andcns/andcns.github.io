@@ -1,0 +1,21 @@
+# Andrei-Constantin Purcăreață — Technical Artist
+
+> Public portfolio focused on procedural systems, real-time art, and artist-facing workflows. Open to junior and graduate Technical Artist opportunities.
+
+Use the standalone case-study pages below for primary evidence. Descriptions distinguish original authorship, contributions, assisted implementation, third-party assets and unfinished work. No JavaScript or sign-in is required to read their text.
+
+## Projects
+- [Project Winterlight](https://andcns.github.io/projects/project-winterlight/): Runtime modern-to-retro presentation system in Unity 6 / URP; first-class dissertation (74).
+- [A Random Road Home](https://andcns.github.io/projects/a-random-road-home/): Seeded procedural board, road-aware placement, and third-person encounters in Unreal Engine 5.8.
+- [Colosseum Ascendant](https://andcns.github.io/projects/colosseum-ascendant/): Visual direction, reusable character production and procedural environment workflows in a playable jam prototype.
+- [Ray Delgado](https://andcns.github.io/projects/ray-delgado/): Stylised character production, cloth simulation, baking, texturing and animation integration.
+- [CyberShadows](https://andcns.github.io/projects/cybershadows/): Original character design and stylised rendering integrated into an Unreal Engine combat prototype.
+- [LumberJill: The RPG](https://andcns.github.io/projects/lumberjill/): UI design, character art and Unity implementation in a four-person mobile management-game project.
+- [Daemon Vuul — Contracts / Decal Processor](https://andcns.github.io/devlogs/): Current artist-tool research: decal authoring, PBR export and material preview, with AI-assisted implementation.
+
+## Other information
+- [About and toolkit](https://andcns.github.io/about/)
+- [Other work](https://andcns.github.io/other-work/)
+- [CV](https://andcns.github.io/assets/files/Andrei-Purcareata-CV.pdf)
+- [Plain-text portfolio](https://andcns.github.io/portfolio.txt): Text of all current case studies and profile.
+- [Sitemap](https://andcns.github.io/sitemap.xml)

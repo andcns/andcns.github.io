@@ -1,0 +1,1004 @@
+ANDREI-CONSTANTIN PURCĂREAȚĂ — TECHNICAL ART PORTFOLIO
+https://andcns.github.io/
+Public professional contact:
+Email: andreipurcareata@gmail.com
+LinkedIn: https://www.linkedin.com/in/andreicns
+GitHub: https://github.com/andcns
+itch.io: https://andcns.itch.io/
+CV: https://andcns.github.io/assets/files/Andrei-Purcareata-CV.pdf
+
+Plain-text companion to the public portfolio. Refer to the linked pages for images, videos, diagrams and source links.
+
+======================================================
+https://andcns.github.io/about/
+======================================================
+Profile
+About
+Technical art, realtime 3D and procedural workflows built on a broad art-production background.
+
+I’m Andrei-Constantin, a technical artist focused on procedural environments and realtime visual systems.
+I graduated from the University of Greenwich with a BSc (Hons) in Games Design and Development (2:1).
+My background in 3D asset production informs how I approach technical art: designing reusable workflows, integrating art into Unreal and Unity, and testing visual systems in-engine. I’m particularly interested in procedural generation, artist-facing tools and stylised rendering.
+Based in London, I’m seeking junior and graduate Technical Artist and Procedural Artist roles across the UK and open to relocation.
+Email LinkedIn GitHub itch.io Download CV
+
+Workflow
+Artist’s Toolkit
+
+My core tools for procedural workflows, realtime art and asset production.
+
+Blender
+Substance Painter
+Substance Designer
+Unity
+Unreal Engine
+GitHub
+
+======================================================
+https://andcns.github.io/projects/project-winterlight/
+======================================================
+Technical art · Runtime style system
+
+Project Winterlight
+
+A controlled FPS prototype built around a runtime transition between modern 3D and 1990s-inspired presentation while the gameplay state stays consistent.
+
+Role Solo developer / technical artist
+
+Tools Unity 6 / URP · C# · Blender · Substance 3D Painter
+
+Outcome 74 · First-class dissertation · Digital Shark Expo nominee
+
+[Video: Project Winterlight gameplay trailer]
+
+01
+
+Technical art / System overview
+
+One gameplay state. Two presentation systems.
+
+I approached the problem from the art side first: the modern and retro versions needed to feel like two complete visual states without becoming two different games. A central style state coordinates the presentation layers, while the underlying gameplay stays consistent.
+
+Trigger
+
+Scripted event Debug input
+
+→
+
+StyleSwapManager
+
+State Modern / Retro Blocks overlapping swaps
+
+→
+
+Transition FX
+
+Pause registered gameplay CRT roll → tear → settle Midpoint: commit state
+
+→
+
+GlobalStyleSwapEvent
+
+ScriptableObject event channel Broadcast new presentation state
+
+Environment Material sets switch while the level geometry remains unchanged.
+
+Enemy visuals 3D and billboard representations remain alive; renderers and damage VFX switch.
+
+Player weapon Modern and retro weapon representations respond to the same global state.
+
+HUD Panel art, fonts, face states and crosshair update together.
+
+Audio Mixer snapshots move between clean and deliberately degraded presentation.
+
+Simplified from the implemented Unity components. The transition effect commits the actual style change at its midpoint, rather than letting each subsystem change independently.
+
+My role / Technical art
+
+I approached Winterlight from a 3D art and technical-art perspective: defining how the visual states should behave, authoring the key 3D assets and presentation, and then building the Unity setup needed to make those elements work together in real time. I configured, integrated, tested and debugged the system in-engine, while the C# implementation used AI assistance based on my requirements and system design.
+
+[Image: Unity StyleSwapManager inspector]
+
+Zoom
+
+[Image: Unity HUD style swap listener inspector]
+
+Zoom
+
+[Image: Unity transition FX inspector]
+
+Zoom
+
+02
+
+3D art / Authorship
+
+Built as an artist. Systematised as technical art.
+
+My starting point on Winterlight was 3D art. The weapon, enemy, retro presentation and visual direction are the foundation of the project; the technical work grew out of needing those authored assets to behave as one controlled real-time system.
+
+Authored / Directed by me
+
+Core project ownership
+
+- Khronovik player weapon: modelling, UVs, baking, texturing and Unity implementation.
+
+- Enemy visual design, 3D asset and retro billboard representation.
+
+- Level layout, HUD presentation, visual direction and transition timing.
+
+- Technical-art system design: defining how each visual state should behave and how the presentation layers should respond together.
+
+- Unity integration, combat configuration, testing and technical debugging.
+
+- Research design, playtesting, IEQ processing and evaluation.
+
+External / Assisted resources
+
+Transparent production notes
+
+- Environment surface materials came from a licensed paid PBR material library; I built and dressed the playable space around the research requirements.
+
+- The CRT post-process was a commercial shader asset that I integrated and tuned as part of the retro presentation.
+
+- All sound effects were sourced from Pixabay.
+
+- Original music was produced by a professional music producer under my direction.
+
+- C# implementation used AI-assisted coding based on my system design and requirements. My role was to define the behaviour, author the visual content, configure and integrate the systems in Unity, then test, debug and iterate them.
+
+[Image: Khronovik final PBR weapon asset]
+
+Zoom
+
+[Image: Khronovik modern weapon topology view]
+
+Zoom
+
+Modern topology / authored mesh
+
+[Image: Khronovik retro weapon topology view]
+
+Zoom
+
+Retro presentation topology
+
+Khronovik was built as the single player-facing weapon platform. The same authored form supports both visual states, while the combat system changes ammunition behaviour and style-specific feedback without replacing the underlying weapon concept.
+
+03
+
+Research context / Constraint
+
+The research gave the system a constraint.
+
+Winterlight was built for my final-year dissertation. The research question gave the technical-art work a clear constraint: modern, retro and transition conditions had to remain mechanically comparable, so the visual transformation could be tested without changing the game underneath it.
+
+I built three controlled conditions — Modern, Retro and Transition — around the same level, combat rules and enemy behaviour. The experiment used the Immersive Experience Questionnaire (IEQ). For the portfolio, the research matters mainly because it forced the presentation system to be controlled, repeatable and consistent.
+
+Participants 12 4 per condition
+
+Modern IEQ 4.90 Mean immersion
+
+Transition IEQ 5.62 Mean immersion
+
+Retro IEQ 6.06 Mean immersion
+
+[Image: Winterlight modern presentation during combat]
+
+Zoom
+
+[Image: Winterlight retro presentation with CRT degradation]
+
+Zoom
+
+[Image: Runtime transition between modern and retro presentation]
+
+Zoom
+
+04
+
+Problems / Solutions
+
+Keeping two enemies mechanically equivalent.
+
+The modern enemy used skeletal 3D animation while the retro version used billboard sprites. Letting either animation directly own combat timing risked making the two visual conditions play differently.
+
+Retro billboard / Modern 3D
+
+[Video: Retro billboard / Modern 3D]
+
+Problem
+
+Different animation representations
+
+The 3D and sprite controllers did not naturally share identical animation timing. A visual swap could therefore create different attack timing or state feedback.
+
+Solution
+
+Gameplay drives presentation
+
+EnemyRangedBrain and RangedAttackModule own navigation and attack state. EnemyVisualAnimatorProxy sends the same parameters to both animators, while EnemyStyleSwapListener controls which renderer and damage VFX are presented.
+
+EnemyRangedBrain
+
+Navigation / chase state Attack eligibility SetWalking(bool)
+
+→
+
+EnemyVisualAnimatorProxy
+
+Drive shared parameters Keep both animators ticking
+
+→
+
+Presentation
+
+Modern skeletal renderer Retro billboard renderer Style listener selects visible state
+
+System-wide transition
+
+Commit at one controlled midpoint
+
+Transition FX briefly pauses registered gameplay systems, plays the CRT/glitch sequence, commits the global state once at the midpoint, then resumes play. That prevents the environment, HUD, enemy and audio layers from visibly changing at different times.
+
+Style-specific shooting
+
+Resolve the active module after listeners update
+
+After a style event, PlayerCombatController waits one frame before caching the style-appropriate shoot module. This avoids using a stale module while weapon objects are still applying their new active state.
+
+05
+
+Combat / Data-driven configuration
+
+Four ammo behaviours, one weapon platform.
+
+Bullet, shell, rocket and plasma configurations share the same player combat flow. Their tuning and audiovisual feedback live in authorable ScriptableObject data rather than four separate weapon implementations.
+
+Modern presentation
+
+[Video: Modern presentation]
+
+Retro presentation
+
+[Video: Retro presentation]
+
+[Image: AmmoTypeConfig ScriptableObject inspector]
+
+Zoom
+
+AmmoTypeConfig
+
+Behaviour and feedback in one authoring asset.
+
+Each configuration stores combat tuning and presentation data. PlayerCombatController consumes the same configuration regardless of visual state, while the modern and retro shooting modules use style-appropriate muzzle presentation.
+
+Damage Fire cooldown Modern VFX Retro sprite VFX SFX Pitch Recoil Cooldown smoke
+
+06
+
+Outcome / Reflection
+
+The transition held together.
+
+The research result matters, but the project’s lasting value for me was learning to treat presentation as a controllable system rather than a stack of disconnected effects.
+
+Project mark 74 First-class dissertation mark
+
+ANOVA p = .017 Overall condition effect
+
+Transition mean 5.62 Closer to Retro than Modern
+
+Recognition DSE Digital Shark Expo nominee
+
+The sample was small (n=12) and no post-hoc pairwise tests were conducted, so I treat the statistical result as indicative rather than definitive. Within that limitation, the transition condition did not show the immersion drop I was specifically testing for.
+
+Personal reflection
+
+Winterlight was the first project where I properly shifted my mindset from visual artist to technical artist.
+
+What first attracted me to the brief was the contrast between modern and retro graphics. The real-time constraint, combined with the academic research side of the project, forced me to think differently: not just about making art, but about how to build systems around it and how to turn visual ideas into something the engine could control consistently.
+
+By the end of the project I felt I had moved from thinking mainly as a visual artist to thinking much more like a systems designer. I also discovered how satisfying it is to systematise an abstract idea — taking something I had never built before, understanding how the engine needed to work, breaking the problem apart and eventually seeing that idea materialise in real time. That is the part of the project that pushed me most strongly towards Technical Art.
+
+Download build here
+Windows playable build
+
+↓
+
+Credits
+
+Music — Vlad Popescu, produced under my direction.
+
+CRT post-process — CRT Postprocess for URP, HDRP and Built-in Pipelines ↗
+
+Environment materials — FreePBR.com ↗
+
+SFX — Pixabay.
+
+======================================================
+https://andcns.github.io/projects/a-random-road-home/
+======================================================
+Game Off 2026 · Technical art · AI-assisted procedural generation
+A Random Road Home
+A non-combat adventure through 1990s rural Romania, shifting from a seeded strategy board to a third-person graveyard puzzle. I led art direction and procedural system design, with extensive AI-assisted implementation.
+Role
+Project lead · Art direction · Procedural design
+
+Tools
+Unreal Engine 5.8 · Blueprints · Blender
+
+Outcome
+Playable Game Off prototype · Eight authored encounter layouts
+
+01
+Technical art / System overview
+The route comes before the environment.
+
+A Random Road Home is a non-combat adventure set in rural Romania in the 1990s. A seeded 8 × 8 board controls travel decisions; the countryside is generated around its routes rather than determining them.
+Seed
+Repeatable journey
+
+→
+Route network
+Gameplay nodes and adjacency
+
+→
+Terrain rules
+Roads, features and exclusions
+
+→
+Environment
+Meshes and controlled scatter
+
+Conceptual overview of the generation contract, illustrating Blueprint-based generation rather than an Unreal PCG graph.
+
+02
+3D art / Authorship
+My contribution.
+
+The visual identity draws on Romanian rural architecture and folklore, with a low-poly approach that keeps the board readable.
+Authored / Directed by me
+My contribution
+
+- Game design, folklore research and art direction.
+
+- Route topology, terrain rules and road-aware scatter design.
+
+- Church and bell tower models, environment dressing, materials and lighting.
+
+- Seed testing, layout tuning, debugging and gameplay feedback.
+
+External / Assisted resources
+Production notes
+
+- AI implemented much of the procedural and gameplay logic from my specifications and feedback.
+
+- Third-party assets and audio are listed in the credits below.
+
+03
+Devlog 01 / Road generation
+Branching routes.
+
+The road network came first. I specified how routes branch and reconnect, keeping valid movement separate from the visual hex tiles.
+
+[Image: Early branching route prototype]
+Early branching route prototype
+
+04
+Devlog 02 / Terrain and scatter
+Building around the roads.
+
+I directed the terrain rules and placement exclusions so trees, rocks and buildings could vary without blocking the route.
+
+[Image: Road-aware terrain and scatter]
+Road-aware terrain and scatter
+
+05
+Devlog 03 / Environment dressing
+Developing the countryside.
+
+Grass, tree variants, fences, river dressing and dirt paths added character to the board. I iterated on the density, placement and readability of the generated environment.
+
+[Image: Developed countryside board]
+Developed countryside board
+
+[Image: Variation in environment dressing]
+Variation in environment dressing
+
+06
+Devlog 04 / Playable board
+Connecting art and gameplay.
+
+The seeded board became a playable journey with route selection, time, Food, Bani and equipment. The visual environment follows authoritative gameplay metadata.
+
+[Image: Generated playable board]
+Generated playable board
+
+[Image: Equipment and inventory playtest]
+Equipment and inventory playtest
+
+07
+Devlog 05 / Weather and folklore
+Conditions change the journey.
+
+Rain, fog and day phases change travel costs and folklore activation. I directed the visual treatment and tested the relationship between the board rules and the atmosphere.
+
+[Image: Rain development preview]
+Rain development preview
+
+[Image: Evening lighting development preview]
+Evening lighting development preview
+
+08
+Devlog 06 / Graveyard and puzzle
+From board to third person.
+
+Eight authored layouts combine seeded environmental dressing with fixed landmarks. I modelled the church and bell tower, directed the camera and collision adjustments, and refined access to the four-note bell puzzle.
+
+[Image: Third-person encounter and bell clue playtest]
+Third-person encounter and bell clue playtest
+
+09
+Outcome
+A playable Game Off prototype.
+
+The jam build combines route planning, resource management, procedural environments and a third-person bell puzzle.
+Game Off 2026 Unreal Engine 5.8 AI-assisted implementation
+
+10
+Retrospective
+What I learned.
+
+This project changed how I approach procedural design, particularly the relationship between layout, placement rules and performance.
+01 / Hex-based roads
+I chose hexagonal tiles during pre-production because they suited the pathfinding system I had designed. Routes could branch and connect logically, but resolving road corners became more complicated than expected. Identifying connected hex corners and calculating the correct rotations added considerable complexity to the generator.
+
+02 / Graveyard layouts
+Keeping the graveyard believable while retaining procedural variation was another challenge. I settled on eight baked path layouts with authored landmark positions, leaving environmental scatter procedural. This gave me control over composition and puzzle access without making every encounter identical.
+
+03 / Optimisation
+The Blueprint generator is still heavy and needs further profiling and manual refinement. I would investigate LODs, distance-based culling and camera-frustum culling to reduce rendering costs, while profiling generation separately to identify expensive calculations.
+
+04 / Next project
+I learned to think in procedural terms and consider performance earlier. Next time, I want to plan the procedural architecture in more detail, prototype difficult calculations early and identify likely bottlenecks before building the full environment.
+
+11
+Credits / Third-party resources
+Asset and audio sources.
+
+The project combines original models and art direction with sourced asset packs, animations, UI imagery and audio.
+Hex-board / modular environment Kenney — Hexagon Kit ↗
+Forest and nature Kay Lousberg — KayKit Forest ↗
+Graveyard and decoration Kay Lousberg — Halloween Bits ↗
+Additional modular props Kay Lousberg — Block Bits ↗
+Base traveller character Quaternius — Universal Base Characters ↗
+Character animation Adobe Mixamo ↗
+UI imagery PNG Wing ↗
+Parchment UI OpenGameArt — Parchment GUI ↗
+Additional audio Pixabay creators ↗
+Engine and starter content Epic Games — Unreal Engine ↗
+
+Original church and bell tower models by me. Original audio contributions by Vlad Popescu. Source collections are credited here; individual assets remain subject to their respective terms. Full asset and production credits ↗ .
+
+Play on itch.io ↗ Source repository ↗
+
+======================================================
+https://andcns.github.io/projects/colosseum-ascendant/
+======================================================
+Global Game Jam 2026 · Visual direction · Procedural workflow
+
+Colosseum Ascendant
+
+A PSX-inspired 2.5D arena prototype where I led the visual direction, authored four low-poly character variants and used reusable/procedural workflows to speed up production.
+
+Role Visual Direction · Character Art · Procedural Environment Workflow
+
+Tools Blender · Geometry Nodes · Unity · Photoshop · Mixamo
+
+Outcome Global Game Jam 2026 · Playable team prototype · Module grade 85
+
+[Image: Colosseum Ascendant main menu screen]
+
+Zoom
+
+01
+
+Global Game Jam 2026 / Visual direction
+A readable arena built fast.
+
+Colosseum Ascendant was a team-made 2.5D arena prototype created for the 2026 Global Game Jam theme “Mask”. My focus was the visual direction, character production and a reusable art workflow that could hold together under jam constraints.
+
+Format 2.5D arena action
+Theme Mask
+My focus Visual direction · Characters
+Module grade 85
+
+02
+Arena presentation / Readability
+Keeping the fight readable.
+
+The project leaned into a PSX-inspired low-poly look, but the scene still had to communicate silhouettes, spacing and attacks instantly. The arena uses a simple side-on composition, strong separation between characters and background, and repeated architectural shapes so the combat stays visually clear.
+
+[Image: Colosseum Ascendant arena duel in Unity]
+Zoom Arena composition / player and enemy spacing
+
+[Image: Colosseum Ascendant action scene in Unity]
+Zoom Combat readability during movement
+
+[Image: Colosseum Ascendant shield encounter in Unity]
+Zoom Character silhouettes against the arena
+
+03
+Character art / Reusable base
+Four characters from one production language.
+
+I authored four PSX-inspired low-poly characters, including enemy and boss variations. Rather than treating each as a separate sculpt, I built them around shared proportions, topology and a reusable base workflow so new variants could be produced quickly.
+
+[Image: Four Colosseum Ascendant character variants]
+Zoom Final character set / shared production base
+
+Production approach
+Reuse the structure, spend time on identity.
+The common base kept rigging and proportions predictable while costume, mask, silhouette and colour did the work of separating each role.
+
+- Shared body proportions and low-poly topology.
+
+- Reusable character base for fast enemy and NPC variants.
+
+- Distinct masks and costume shapes to preserve readability.
+
+- Built for rapid integration into the Unity jam build.
+
+[Image: Front wireframes of Colosseum Ascendant character variants]
+Zoom Front topology comparison
+
+[Image: Back wireframes of Colosseum Ascendant character variants]
+Zoom Back topology comparison
+
+04
+Hero asset / Boss variant
+A stronger silhouette without breaking the base.
+
+The masked boss pushes the proportions and surface treatment further while staying compatible with the same overall character workflow. The result is deliberately rough and low-resolution: broad anatomy, chunky forms and painted texture information carry most of the identity.
+
+[Image: Masked Colosseum Ascendant boss character]
+Zoom Masked boss / PSX-inspired character treatment
+
+What mattered
+Shape first, detail second.
+The style works because the silhouette reads before the texture does. The mask, waist shape, shoulder width and red cloth create the hierarchy; the pixelated texture supports it rather than trying to replace it.
+
+05
+Geometry Nodes / Procedural environment
+The procedural breakdown is still being reconstructed.
+
+During the project I also built a Blender Geometry Nodes workflow for procedural environment scattering, reducing manual arena dressing before Unity integration. I no longer have the original presentation file, so I am rebuilding that system before showing it as finished evidence.
+
+Evidence pending
+Artist-controlled scatter workflow.
+The final pass will show the node graph, exposed controls and the before/after effect on environment iteration. Until that reconstruction is complete, this section is intentionally marked as pending rather than presenting an unsupported diagram.
+
+Original purpose
+Reduce repetitive dressing.
+The tool was designed to distribute reusable environment pieces procedurally so I could spend less time hand-placing repeated assets and more time adjusting the arena as a whole.
+That was one of my first practical examples of a procedural system directly improving an art-production workflow.
+
+06
+Outcome / Reflection
+A jam project that pushed me toward procedural Technical Art.
+
+The project received a module grade of 85. More importantly for my current direction, it showed me that reusable character structure and procedural environment tools could make visual production faster without giving up artistic control.
+
+What worked
+Shared systems made the art faster.
+The reusable character base let me create a small cast quickly while keeping the proportions and rigging predictable. The same thinking carried into the Geometry Nodes scatter workflow: identify repetition, then turn it into a controllable system.
+
+What I would improve
+Document the procedural work as I build it.
+The biggest missing piece is not the final game, but the technical evidence behind the environment workflow. Rebuilding it now is a useful reminder to capture node graphs, controls and iteration examples while the system is still active.
+
+Global Game Jam page ↗ Team source repository ↗
+
+======================================================
+https://andcns.github.io/projects/ray-delgado/
+======================================================
+Character art · Animation pipeline
+
+Ray Delgado
+
+A 1970s Miami private eye taken from sculpt and retopology through Substance texturing, mocap/Mixamo retargeting and Unity animation setup.
+
+Role Character Artist · Animation Integration
+
+Tools Blender · Substance 3D Painter · Unity · Mixamo · Rokoko
+
+Outcome Game-ready character · ≈60K tris · Unity animation set
+
+01 · Animation showcase
+
+Ray in motion.
+
+A 59-second animation cut shows the implemented locomotion, weapon handling, crouch and cover set. The project then breaks down how I built the character and brought the animation pipeline together.
+
+02 · Character design
+
+Designing a 70s private eye.
+
+I wanted Ray to read clearly from a third-person camera: broad shapes, a sharp jaw, moustache, aviators and a loud floral shirt. I worked through the design on paper first, then used the blockout and sculpt to push the proportions before committing to topology.
+
+03 · Sculpt / Game-ready mesh
+
+From sculpt to game-ready mesh.
+
+This was the first project where sculpting became a real part of my workflow. I retopologised the final form by hand, kept extra loops around the face and main deformation areas, then unwrapped the mesh and baked the high-poly normal detail down to a roughly 60K-triangle game asset.
+
+Pipeline: Sculpt → Retopo → Bake. Primary tools were Blender and Substance Painter.
+
+04 · Cloth simulation / Materials
+
+Cloth simulation, then high-to-low baking.
+
+I used Blender cloth simulation to establish the shirt folds, then applied and retopologised the result. Most normal detail was baked from the high-poly meshes onto the low-poly character in Substance Painter, which I also used for the final PBR texturing.
+
+I kept most small-form detail in the high-poly meshes and transferred it to the game asset through normal baking. The textures stay stylised, but fabric, denim, leather, metal and skin were designed to read as distinct materials at a glance.
+
+05 · Rigging / Retargeting / Unity
+
+Bringing different animation sources onto one character.
+
+The final character used a Mixamo humanoid rig. I combined Mixamo animations with tracker-based mocap, retargeted the captured clips onto Ray in Blender with Rokoko's retargeting add-on, then organised the full set in Unity using Animator layers.
+
+I recorded tracker-based mocap for part of the set and used Mixamo where it made sense to fill out the library. Retargeting the captured clips in Blender gave me a clearer understanding of how animation from different sources can be prepared for one character before engine implementation.
+
+06 · Reflection
+
+Why this project still matters to my Technical Art direction.
+
+I chose this module while I was still seriously considering character design and modelling, before I had fully committed to Technical Art. It gave me practical experience across a character pipeline I am still interested in.
+
+It was the first time I used sculpting seriously in my workflow, and it pushed me into cloth simulation, character design, retopology, high-to-low baking, mocap retargeting and engine animation setup as one connected process.
+
+Having worked through the character pipeline myself gives me useful context for future work around rigging, retargeting, animation systems and artist-facing character tools.
+
+======================================================
+https://andcns.github.io/projects/cybershadows/
+======================================================
+Unreal Engine character implementation
+
+CyberShadows
+
+A third-person action prototype combining original character art, stylised rendering, level/UI design and Unreal integration.
+
+Role Character artist · Level assembly · Unreal integration
+
+Tools Unreal Engine 5 · Blender · Substance Painter
+
+Outcome Playable start-to-finish vertical slice
+
+01 · Project scope / Accountability
+
+Original character art and visual design carried into a playable Unreal slice.
+
+CyberShadows was my second-year Games Portfolio project: an anime-inspired third-person hack-and-slash set in a futuristic Japan. I owned the concept and visual direction, created the key character art and props, designed the level layout and UI, and integrated the work into a playable Unreal vertical slice.
+
+Original work / mine
+
+- Game concept, visual direction and level progression.
+
+- Keiko player character design, modelling, UVs and texturing.
+
+- Melee Rob enemy design, modelling and texturing.
+
+- Supporting props including the katana, torii gate, kunai and Asia-style lamp.
+
+- Level layout and scene assembly using a third-party modular environment kit.
+
+- Main menu, pause menu and in-game UI design.
+
+Implementation / learning resources
+
+Player movement, stamina, dash, melee/ranged combat, target lock, damage systems, enemy AI, behaviour trees and the stylised shader foundations came from tutorials and university material. My work was adapting, connecting and debugging them inside CyberShadows rather than designing those architectures from scratch.
+
+02 · Character art / Engine setup
+
+Two original characters built for gameplay.
+
+Keiko and Melee Rob were created specifically for CyberShadows. I took both from original design and modelling through texturing, assisted rigging workflows and Unreal implementation.
+
+I designed, modelled, UV-mapped and textured Keiko. AccuRig provided the base humanoid rig; I then brought the character into Unreal, configured the player-side setup and integrated the animation workflow. Melee Rob used a Mixamo rig/animation workflow before Unreal integration.
+
+03 · Technical art / Stylised rendering
+
+Adapting anime-style shading to the character pipeline.
+
+I wanted the characters to read more like 2D animation inside a 3D world. I implemented stepped cel shading and an inverted-hull outline from tutorial foundations, then tuned and integrated the setup on the project characters.
+
+The material techniques came from tutorials; my contribution was integrating, tuning and applying them consistently to the characters and engine setup.
+
+04 · Level design / UI
+
+Assembling a readable combat route from a modular kit.
+
+The environment geometry came from a third-party modular kit. I used it to design the route, combat spaces and scene composition rather than relying on a preassembled map, with the cyberpunk/anime contrast carried by colour, character presentation and UI.
+
+I designed the main menu, pause menu and in-game HUD, then implemented them around the tutorial-led gameplay systems. Music and sound effects were sourced from Pixabay.
+
+05 · Gameplay / Tutorial-led implementation
+
+Connecting learned systems into a functioning combat slice.
+
+The player and enemy frameworks were tutorial-led. My work here was adapting them to the project, connecting character, animation and UI assets, debugging integration issues and getting the separate systems operating together as a complete gameplay loop.
+
+Practical Unreal exposure included Enhanced Input, Animation Blueprints, Montages, Actor Components, Interfaces, Structs / Enums, Behaviour Trees, Blackboards and EQS.
+
+06 · Outcome / Reflection
+
+Playable from start to finish, with the final art pass incomplete.
+
+The vertical slice has a working start-to-finish gameplay loop, including menus, combat encounters and win/lose states. The final section of the route remained greyboxed when development stopped, so the gameplay is further along than the environment presentation.
+
+The most useful experience was the character-to-engine workflow: modelling, assisted rigging, animation setup, materials, gameplay integration and debugging. It also made the split in my interests clearer — I enjoyed the visual/technical boundary far more than gameplay programming itself.
+
+======================================================
+https://andcns.github.io/projects/lumberjill/
+======================================================
+UI · Character art · Unity integration
+
+LumberJill: The RPG
+
+A four-person mobile management-game project where I owned the UI and character art, helped establish the visual language and carried that work into Unity.
+
+Role UI Designer · Character Artist
+
+Tools Unity 6 · Blender · Substance 3D Painter · Photoshop · Illustrator
+
+Outcome Near-complete mobile vertical slice · Digital Shark Expo nominee
+
+01 · Team production / Visual ownership
+
+Owning the visual side of a pipeline I was still learning.
+
+LumberJill was a four-person mobile management-game vertical slice. I joined as UI Designer and Character Artist, then took responsibility for much of the player-facing visual language: early UI planning, the reusable interface style, both main characters, and getting that work functioning inside Unity.
+
+The target was Android with a fixed isometric camera, and the team worked with a Scrum-based production structure.
+
+02 · Authorship / Team boundaries
+
+What I owned, and what belonged to the rest of the team.
+
+This was collaborative work, so the boundary matters. My contribution was the interface and character art, plus the Unity-side implementation and iteration of those assets — not the underlying gameplay programming.
+
+Authored / owned by me
+
+- UI direction, layout sketches, mock-ups and the modular wood-themed visual language.
+
+- Final UI art across the HUD, storage, job board, navigation and progression screens.
+
+- Jack and Jill: low-poly modelling, hand-painted texturing and character presentation.
+
+- Unity UI integration using anchors, layout groups and content-size fitters where needed.
+
+- Mobile readability, character silhouette and animation-readability testing in-engine.
+
+- Art-side iteration as the programmer's systems came online.
+
+Team / not authored by me
+
+Abi owned the core gameplay programming and systems design. Jamie produced the product models, implemented the level, built the stock-market panel logic and developed the tutorial. Seb produced environment props and handled much of the asset organisation, cleanup and Blender-to-Unity export preparation. Sprint planning, integration and final delivery were shared team responsibilities.
+
+03 · Pre-production → final look
+
+The rough sketches are part of the story.
+
+I started with quick notes around resource hierarchy, thumb-friendly navigation, customer orders and storage. Those ideas became a proper screen mock-up, then a reusable kit of wood panels and icons, and finally the interfaces used inside the game.
+
+The early sketch already established the main resource bar, order area, storage access and route into the lumber yard. The styling changed heavily, but the hierarchy survived because it was solving the right interaction problems before I worried about polish.
+
+04 · UI system / Unity integration
+
+The interface became a kit, not a collection of one-off screens.
+
+I reused the same wood frames, arrows, paper notes, warm palette and outline treatment across different player-facing systems. That gave the game a consistent identity and made it much easier to adapt screens while the underlying gameplay was still changing.
+
+My workflow was to sketch information hierarchy and touch-friendly routes, build reusable visual components, integrate the UI in Unity around systems owned by the programmer, then test scaling, readability and interaction from the actual mobile/isometric presentation.
+
+This was one of the projects that made me stop treating implementation as something that happened after the art was finished. I used Unity's simulator to test UI scalability and readability, and kept iterating until the work made sense inside the live game rather than only in a mock-up.
+
+05 · Character art / Mobile constraints
+
+Simple characters designed for the camera that mattered.
+
+I built Jack and Jill in a deliberately low-poly, PS1-inspired style, around a roughly 1K-polygon target with 512×512 textures. The aim was readability and consistency with the game, not close-up character complexity.
+
+I repeatedly checked silhouette readability, materials and animation smoothness from the fixed isometric gameplay camera. That pushed me toward judging assets by how well they serve the game rather than by how impressive they look in isolation.
+
+06 · Scrum / Collaboration
+
+The project that made Agile stop feeling theoretical.
+
+We attempted to work with Scrum through sprints, meetings, task ownership and a backlog. In practice we did not apply it consistently enough. Sprint goals were often loose, some dependencies surfaced too late, and uneven participation across the four-person team put extra pressure on the rest of us.
+
+The main loop was there: buy lumber, process it through machines, build products and deliver them to customers. I am proud of how much of the intended visual identity made it into the playable build.
+
+07 · Outcome / Reflection
+
+Not a perfect production, but one I learned a lot from.
+
+The final build was not perfect: we overscoped, optimisation needed more work and a late shop-system regression blocked part of the tutorial. We were still very close to a complete vertical slice, and I am proud of the art and of my capacity to adapt and keep integrating work as the project changed around me.
+
+LumberJill made me more comfortable moving between art production, engine integration and collaboration with programmers. It helped me realise that I enjoy the point where artistic intent has to survive contact with a real system.
+
+View LumberJill on itch.io · Watch the full demo
+
+======================================================
+https://andcns.github.io/devlogs/
+======================================================
+Current project / Technical art R&D
+
+Daemon Vuul
+– Contracts
+
+Daemon Vuul – Contracts is my long-term learning project. I use its world as a setting for technical art experiments, primarily in procedural generation, shaders and artist-facing tools.
+
+The game I eventually want to make is a stylised sci-fi action game in which a lion-like bounty hunter takes on contracts across different planets. The vision combines stealth, reconnaissance and procedural missions with anime-inspired visuals. For now, the focus is on learning and building the systems rather than producing the game itself.
+
+[Image: Early Daemon Vuul science-fiction concept artwork]
+
+Early concept artwork.
+
+Experiment 01 / Artist tools
+
+Decal Processor
+
+v0.2 prototype December 2026 Tool design · AI-assisted implementation
+
+The problem.
+
+I don't currently have a reliable, quick way to create 3D decals. I can make the artwork, but turning it into a material with believable wear, roughness and surface relief takes time, especially when I need several variations of the same asset.
+
+[Image: The v0.2 workspace: artwork, category settings, live 3D viewport and modifier inspector.]
+
+Zoom
+The v0.2 workspace: artwork, category settings, live 3D viewport and modifier inspector.
+
+The proposed solution.
+
+I designed a standalone decal processing tool that takes an image, editable text or a procedural mask and turns it into a set of PBR textures. I wanted one consistent workflow across decal types, with shared modifiers, material and condition presets, and a live 3D preview.
+
+I defined the features, category restrictions, interface and export requirements. I used ChatGPT to implement the software , then tested the early builds on Windows and iterated on the results.
+
+Decal authoring workflow
+
+1. Source artwork Imported image, editable text or generated mask.
+
+→
+2. Material category Sticker Poster Grime Graffiti Embroidery Engraving
+
+→
+3. Procedural processing Material and condition presets, compatible modifiers, finishing and seeded variation.
+
+↓
+4. PBR map generation
+
+Base colour
+
+Normal
+
+Height
+
+Roughness
+
+Metallic
+
+Opacity
+
+↓
+
+Live 3D preview Inspect materials, isolated masks and maps. Adjust settings and regenerate.
+
+Asset export Texture maps for Blender, Unreal and Unity; optional Blender-ready GLB.
+
+Preview and iterate before exporting. Colour swatches identify map types, not actual generated textures.
+
+[Image: Weathered sticker using the same source artwork.]
+
+Zoom
+Weathered sticker using the same source artwork.
+
+[Image: Isolated edge-erosion mask for targeted adjustments.]
+
+Zoom
+Isolated edge-erosion mask for targeted adjustments.
+
+[Image: Procedural source mask; no artwork required.]
+
+Zoom
+Procedural source mask; no artwork required.
+
+[Image: Generated tangent-space normal map.]
+
+Zoom
+Generated tangent-space normal map.
+
+Modifier editing workflow
+
+Category rules Incompatible modifiers are hidden and cannot be enabled.
+
+→
+Available stack Enable or disable compatible modifiers. Select one to edit its parameters.
+
+→
+Inspect and adjust Solo the selected effect in the lit viewport, mask or individual map.
+
+Return to the full stack to review the combined material.
+
+Production challenge
+
+Debugging the viewport spotlight
+
+I needed to inspect a decal under different lighting angles to judge its normals, roughness and relief. In the early builds, moving the light up or down shifted the illuminated area instead of keeping the spotlight aimed at the artwork. That made it difficult to assess the material response from a grazing angle.
+
+After several iterations I recreated the desired behaviour in Blender. I added a Track To constraint to a spotlight targeting a cube, then moved the source above, below and to either side. I used screenshots of that setup to demonstrate the difference between the light's position and its aim.
+
+Before · aim drifts Schematic of the observed drift: the beam moves away from the artwork centre.
+
+After · fixed target Different source positions and angles, same aim point.
+
+Higher source Lower source Artwork centre
+
+Implementation: ChatGPT revised the renderer to separate the source position from its target. The spotlight direction is recalculated from the source towards the target, with an optional focus offset. The cone, distance falloff and surface normals determine the lighting independently.
+
+The beam now remains aimed at the decal while highlights and shading can change naturally with the angle. I accepted this behaviour in Alpha 9 as the v0.1 baseline.
+
+The current situation.
+
+Version 0.2 is a working prototype with most of the intended features in place. It supports stickers, posters, dirt and grime, graffiti, embroidery and engraving. Artists can adjust compatible modifiers, isolate their masks, inspect individual texture channels and preview decals on different PBR surfaces.
+
+The tool exports texture maps for Blender, Unity and Unreal, with an embedded PBR material in the optional Blender-ready GLB. Surface thickness is currently represented through normal and height maps rather than extruded geometry. Full engine shader packages are planned, not yet included.
+
+I am now entering the early testing phase. The next stage is to refine the procedural effects, balance realistic and stylised presets across categories, validate the exports and improve usability and performance. The priority is making the tool reliable enough to use in production.
+
+[Image: Poster · tape and pin attachments]
+
+Zoom
+Poster · tape and pin attachments
+
+[Image: Graffiti · paint and wear controls]
+
+Zoom
+Graffiti · paint and wear controls
+
+[Image: Grime · procedural stain on a PBR substrate]
+
+Zoom
+Grime · procedural stain on a PBR substrate
+
+[Image: Sticker · holographic material preview]
+
+Zoom
+Sticker · holographic material preview
+
+[Image: Embroidery · stitched fabric patch]
+
+Zoom
+Embroidery · stitched fabric patch
+
+[Image: Engraving · recessed text on wood]
+
+Zoom
+Engraving · recessed text on wood
+
+More prototype tests
+
+[Image: Raised relief using the same engraving artwork.]
+
+Zoom
+Raised relief using the same engraving artwork.
+
+[Image: Blender export settings, including GLB and map selection.]
+
+Zoom
+Blender export settings, including GLB and map selection.
+
+Screenshots are captures from the v0.2 development application, not UI mock-ups or finished in-game assets. Preview substrate materials: ambientCG (CC0).
