@@ -1,174 +1,194 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090b10">
-<meta name="description" content="Daemon Vuul: independent Unreal Engine technical art R&amp;D in procedural environments and stylised rendering.">
-<title>Daemon Vuul — 2027 Technical Art Roadmap</title>
-<link rel="stylesheet" href="../styles.css?v=12">
-<link rel="stylesheet" href="./pcg.css?v=4">
-<script src="../site.js?v=14" defer>
-</script>
-<script src="./pcg.js?v=3" defer>
-</script>
-<link rel="canonical" href="https://andcns.github.io/devlogs/">
-<style>
-  .vuul-hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.65fr);align-items:center;gap:clamp(24px,6vw,88px)}
-  .vuul-lead>h1{font-family:var(--display);font-size:clamp(2.8rem,7.5vw,7.2rem);line-height:.94;letter-spacing:-.065em;margin:.22em 0 .25em}
-  .vuul-lead>p:not(.technical-label),.vuul-doc>p:not(.technical-label){max-width:63ch;color:var(--paper-soft)}
-  .vuul-lead .vuul-deck{font-size:clamp(1.18rem,2.4vw,1.8rem);color:var(--paper)!important;line-height:1.35}
-  .vuul-poster{margin:0;max-width:350px;justify-self:end}
-  .vuul-poster img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
-  .vuul-poster figcaption,.vuul-milestone summary span{color:var(--muted);font: .72rem/1.35 ui-monospace,monospace;margin-top:10px}
-  .vuul-jumps{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
-  .vuul-jumps a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:1px solid var(--line-strong);border-radius:6px;color:var(--paper);font-size:.84rem}
-  .vuul-jumps a:hover{color:var(--copper-bright);border-color:var(--copper)}
-  .vuul-pillars{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:16px}
-  .vuul-panel{padding:clamp(18px,3.2vw,38px);border:1px solid var(--line);border-radius:8px;background:var(--ink-raised)}
-  .vuul-primary{border-top:2px solid var(--copper-bright);background:radial-gradient(ellipse at 90% 0%,rgba(194,138,86,.12),transparent 58%),var(--ink-raised)}
-  .vuul-panel h3,.vuul-doc h2{font-family:var(--display);font-size:clamp(1.46rem,3.1vw,2.5rem);line-height:1.1;letter-spacing:-.035em;margin:12px 0}
-  .vuul-panel li,.vuul-panel>p:not(.technical-label),.vuul-milestone>p{color:var(--paper-soft)}
-  .vuul-panel ul{padding-left:1.15em}.vuul-panel li+li{margin-top:.45em}
-  .vuul-aside{border-top:1px solid var(--line);margin:20px 0 0;padding-top:16px;font-size:.92rem}
-  .vuul-method{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0}
-  .vuul-method li{border-top:1px solid var(--line-strong);padding:16px 0}
-  .vuul-method strong,.vuul-method span{display:block}
-  .vuul-method span{color:var(--paper-soft);margin-top:6px}
-  .vuul-log{border-top:1px solid var(--line)}
-  .vuul-milestone{border-bottom:1px solid var(--line);padding:0 clamp(4px,2vw,20px)}
-  .vuul-milestone summary{cursor:pointer;min-height:52px;padding:15px 0;font-weight:650;overflow-wrap:anywhere}
-  .vuul-milestone summary span{display:inline-block;margin:0 0 0 .5em;text-transform:uppercase}
-  .vuul-milestone>p{max-width:68ch;margin:0 0 18px}
-  .vuul-video{display:block;width:100%;height:auto;aspect-ratio:16/9;border:0}
-  .vuul-jumps a:focus-visible,.vuul-milestone summary:focus-visible{outline:2px solid var(--copper-bright);outline-offset:3px}
-  #roadmap,#method,#milestones,#documentation{scroll-margin-top:96px}
-  @media(max-width:720px){
-    .vuul-hero,.vuul-pillars,.vuul-method{grid-template-columns:minmax(0,1fr)}
-    .vuul-poster{justify-self:start;max-width:min(100%,255px)}
-    .vuul-method{gap:4px}
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090b10">
+  <meta name="description" content="Daemon Vuul – Contracts, my long-term technical art project. Decal Processor is the first experiment: a standalone procedural decal authoring prototype.">
+  <meta property="og:title" content="Daemon Vuul – Contracts | Andrei-Constantin Purcăreață">
+  <meta property="og:description" content="Independent technical art experiments, starting with Decal Processor v0.2.">
+  <meta property="og:image" content="https://andcns.github.io/assets/images/decal-processor/sticker-workspace.webp">
+  <title>Daemon Vuul – Contracts — Andrei-Constantin Purcăreață</title>
+  <link rel="canonical" href="https://andcns.github.io/devlogs/">
+  <link rel="stylesheet" href="../styles.css?v=12">
+  <script src="../site.js?v=14" defer></script>
+  <style>
+    .contracts-main{padding-block:clamp(30px,5vw,64px) 90px}
+    .contracts-intro{display:grid;grid-template-columns:minmax(0,1fr) clamp(135px,20vw,230px);gap:clamp(24px,5vw,70px);align-items:center;padding-bottom:clamp(30px,5vw,58px)}
+    .contracts-intro h1{font-size:clamp(2.45rem,5.65vw,5.2rem);letter-spacing:-.055em;line-height:.98;margin:.2em 0 .28em}
+    .contracts-intro p:not(.technical-label),.decal-copy p{color:var(--paper-soft);max-width:74ch;line-height:1.65}
+    .contracts-intro p:last-child,.decal-copy p:last-child{margin-bottom:0}
+    .contracts-poster{margin:0}
+    .contracts-poster img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:7px}
+    .contracts-poster figcaption,.decal-figure figcaption{font-size:.76rem;line-height:1.45;color:var(--muted);margin-top:8px}
+    .decal-experiment{border-top:1px solid var(--line);padding-top:clamp(24px,4vw,48px)}
+    .decal-experiment h2{font-size:clamp(2.5rem,5.3vw,4.5rem);letter-spacing:-.055em;line-height:1;margin:9px 0 14px}
+    .decal-meta{display:flex;flex-wrap:wrap;gap:7px 18px;font-size:.83rem;color:var(--paper-soft);margin:0 0 22px}
+    .decal-meta strong{color:var(--copper-bright);font-weight:650}
+    .decal-step{display:grid;grid-template-columns:minmax(120px,.26fr) minmax(0,1fr);align-items:start;gap:clamp(14px,3vw,40px);padding:clamp(23px,4vw,42px) 0;border-top:1px solid var(--line)}
+    .decal-step h3{font-size:clamp(1.35rem,2.8vw,2.3rem);letter-spacing:-.035em;line-height:1.12;margin:0}
+    .decal-copy{min-width:0}
+    .decal-copy>p{margin:0 0 14px}
+    .decal-copy>p strong{color:var(--paper);font-weight:650}
+    .decal-figure{margin:0;min-width:0}
+    .decal-figure .zoomable-image{width:100%;height:auto;display:block;aspect-ratio:auto;border:1px solid var(--line);border-radius:6px;background:var(--ink-raised);overflow:hidden}
+    .decal-figure .zoomable-image img{display:block;width:100%;height:auto;object-fit:contain}
+    .decal-hero{margin:0 0 24px}
+    .decal-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0 0}
+    .decal-categories{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .decal-export{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:18px;align-items:start;margin-top:20px}
+    .decal-export .decal-figure{max-width:360px}
+    .decal-export .decal-figure figcaption{max-width:48ch}
+    .decal-note{color:var(--muted);font-size:.78rem;line-height:1.5;margin-top:15px}
+    .decal-details{margin-top:18px;border:1px solid var(--line);border-radius:6px;padding:0 16px 16px}
+    .decal-details summary{cursor:pointer;padding:16px 0 0;color:var(--paper);font-weight:600}
+    .decal-details summary:focus-visible{outline:2px solid var(--copper-bright);outline-offset:4px}
+    .decal-details:not([open]){padding-bottom:16px}
+    @media(max-width:830px){.decal-categories{grid-template-columns:repeat(2,minmax(0,1fr))}.decal-step{grid-template-columns:minmax(0,1fr);gap:12px}.decal-step h3{margin-bottom:0}}
+    @media(max-width:540px){.contracts-main{padding-bottom:60px}.contracts-intro{grid-template-columns:minmax(0,1fr);gap:18px}.contracts-poster{width:min(175px,50%)}.decal-gallery,.decal-categories,.decal-export{grid-template-columns:minmax(0,1fr)}.decal-meta{gap:6px 14px}.site-header{background:#090b10;backdrop-filter:none;-webkit-backdrop-filter:none}}
+  </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to current project</a>
 <header class="site-header">
-<a class="brand" href="../" aria-label="Return to portfolio">
-<span class="brand-mark" aria-hidden="true">
-<img src="../assets/brand/logo-transparent.webp" alt="">
-</span>
-<span class="brand-copy">
-<span class="brand-name">Andrei-Constantin</span>
-<span class="brand-role">Technical Artist · PCG</span>
-</span>
-</a>
-<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-<span>Menu</span>
-</button>
-<nav class="site-nav" id="site-nav" aria-label="Primary navigation">
-<a href="../#selected-work">Selected work</a>
-<a href="../other-work/">Other work</a>
-<a href="./" aria-current="page">Current project</a>
-<a href="../about/">About</a>
-<a class="nav-cv" href="../assets/files/Andrei-Purcareata-CV.pdf">CV ↗</a>
-</nav>
+  <a class="brand" href="../" aria-label="Return to portfolio">
+    <span class="brand-mark" aria-hidden="true"><img src="../assets/brand/logo-transparent.webp" alt=""></span>
+    <span class="brand-copy"><span class="brand-name">Andrei-Constantin</span><span class="brand-role">Technical Artist · PCG</span></span>
+  </a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span>Menu</span></button>
+  <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+    <a href="../#selected-work">Selected work</a>
+    <a href="../other-work/">Other work</a>
+    <a href="./" aria-current="page">Current project</a>
+    <a href="../about/">About</a>
+    <a class="nav-cv" href="../assets/files/Andrei-Purcareata-CV.pdf">CV ↗</a>
+  </nav>
 </header>
-<main>
-<section class="section shell vuul-hero" id="vision" aria-labelledby="contracts-title">
-  <div class="vuul-lead">
-    <p class="technical-label">Current project / Technical art R&amp;D</p>
-    <h1 id="contracts-title">Daemon Vuul</h1>
-    <p class="vuul-deck">Procedural environments and stylised rendering in Unreal Engine.</p>
-    <p>Daemon Vuul is my long-term stylised science-fiction universe. It gives my independent technical art research a visual direction and a set of real design constraints.</p>
-    <p>My 2027 goal is to develop professional skills as a Technical Artist specialising in PCG and shaders. The work is about building, testing and documenting two frameworks, not producing a playable game.</p>
-    <nav class="vuul-jumps" aria-label="On this page">
-      <a href="#roadmap">Roadmap</a><a href="#milestones">Milestones</a><a href="#documentation">Devlogs</a>
-    </nav>
-  </div>
-  <figure class="vuul-poster">
-    <img src="../assets/daemon-vuul-poster.webp" alt="Early Daemon Vuul science-fiction concept poster" width="740" height="1040" decoding="async">
-    <figcaption>Early concept artwork, not an in-engine render.</figcaption>
-  </figure>
-</section>
+<main id="main" class="shell contracts-main">
+  <section class="contracts-intro" aria-labelledby="contracts-title">
+    <div>
+      <p class="technical-label">Current project / Technical art R&amp;D</p>
+      <h1 id="contracts-title">Daemon Vuul<br>– Contracts</h1>
+      <p>Daemon Vuul – Contracts is my long-term learning project. I use its world as a setting for technical art experiments, primarily in procedural generation, shaders and artist-facing tools.</p>
+      <p>The game I eventually want to make is a stylised sci-fi action game in which a lion-like bounty hunter takes on contracts across different planets. The vision combines stealth, reconnaissance and procedural missions with anime-inspired visuals. For now, the focus is on learning and building the systems rather than producing the game itself.</p>
+    </div>
+    <figure class="contracts-poster">
+      <img src="../assets/daemon-vuul-poster.webp" alt="Early Daemon Vuul science-fiction concept artwork" width="740" height="1040" decoding="async">
+      <figcaption>Early concept artwork.</figcaption>
+    </figure>
+  </section>
 
-<section class="section shell" aria-labelledby="roadmap">
-  <header class="section-header pcg-log-header">
-    <div><p class="technical-label">2027 / Planned development</p><h2 id="roadmap">Technical roadmap</h2></div>
-    <p class="section-note">Two flagship projects: a production-ready environment framework and a distinctive, configurable rendering framework.</p>
-  </header>
-  <div class="vuul-pillars">
-    <article class="vuul-panel vuul-primary" aria-labelledby="vuul-pcg">
-      <p class="technical-label">01 / Primary specialisation</p>
-      <h3 id="vuul-pcg">Procedural Environment Framework</h3>
-      <p>Build modular environments with placement rules that respond to their surroundings and results that can be reproduced from the same inputs and seed.</p>
-      <ul>
-        <li>Modular generation, deterministic seeds and spatial reasoning.</li>
-        <li>Contextual asset placement, artist-friendly controls and configurable parameters.</li>
-        <li>Debug views, measured profiling and optimisation.</li>
-        <li>Reusable modules with documented inputs, outputs and constraints.</li>
-      </ul>
-      <p class="vuul-aside"><strong>Potential test cases:</strong> modular interiors for a mercenary mothership and a sparse, Western-inspired extraterrestrial landscape.</p>
-    </article>
-    <article class="vuul-panel" aria-labelledby="vuul-rendering">
-      <p class="technical-label">02 / Secondary specialisation</p>
-      <h3 id="vuul-rendering">Stylised Rendering Framework</h3>
-      <p>Develop nuanced, anime-inspired cel shading that stays visually consistent across characters, props and environments.</p>
-      <ul>
-        <li>Responsive outlines for characters and environments.</li>
-        <li>Configurable lighting and shading controls, with material-specific behaviour.</li>
-        <li>Rendering performance measured alongside visual quality.</li>
-      </ul>
-      <p class="vuul-aside"><strong>Optional extensions:</strong> anime-inspired VFX, manga-style rendering and cinematic presentation.</p>
-    </article>
-  </div>
-</section>
+  <article class="decal-experiment" id="decal-processor" aria-labelledby="decal-title">
+    <p class="technical-label">Experiment 01 / Artist tools</p>
+    <h2 id="decal-title">Decal Processor</h2>
+    <p class="decal-meta"><strong>v0.2 prototype</strong><span>December 2026</span><span>Tool design · AI-assisted implementation</span></p>
+    <section class="decal-step" aria-labelledby="problem">
+      <h3 id="problem">The problem.</h3>
+      <div class="decal-copy">
+        <p>I don't currently have a reliable, quick way to create 3D decals. I can make the artwork, but turning it into a material with believable wear, roughness and surface relief takes time, especially when I need several variations of the same asset.</p>
+      </div>
+    </section>
 
-<section class="section shell" aria-labelledby="method">
-  <header class="section-header pcg-log-header">
-    <div><p class="technical-label">Supporting disciplines</p><h2 id="method">Development method</h2></div>
-    <p class="section-note">Formal development begins in December 2026 and continues throughout 2027.</p>
-  </header>
-  <ol class="vuul-method">
-    <li><strong>Define the rule</strong><span>Use mathematical foundations and computational thinking to define inputs, constraints and expected results.</span></li>
-    <li><strong>Build and test</strong><span>Implement independently in Unreal Engine, test edge cases and debug with practical experiments.</span></li>
-    <li><strong>Refine for artists</strong><span>Make controls usable, document decisions and measure performance where it matters.</span></li>
-  </ol>
-</section>
+    <figure class="decal-figure decal-hero">
+   <button class="zoomable-image" type="button" data-zoom-src="../assets/images/decal-processor/sticker-workspace.webp" data-zoom-caption="The v0.2 workspace: artwork, category settings, live 3D viewport and modifier inspector." aria-label="Enlarge The v0.2 workspace: artwork, category settings, live 3D viewport and modifier inspector.">
+     <img src="../assets/images/decal-processor/sticker-workspace.webp" alt="The v0.2 workspace: artwork, category settings, live 3D viewport and modifier inspector." width="1600" height="900" fetchpriority="high" decoding="async">
+     <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 20 20"></path></svg><span>Zoom</span></span>
+   </button><figcaption>The v0.2 workspace: artwork, category settings, live 3D viewport and modifier inspector.</figcaption>
+ </figure>
+    <section class="decal-step" aria-labelledby="solution">
+      <h3 id="solution">The proposed solution.</h3>
+      <div class="decal-copy">
+        <p>I designed a standalone decal processing tool that takes an image, editable text or a procedural mask and turns it into a set of PBR textures. I wanted one consistent workflow across decal types, with shared modifiers, material and condition presets, and a live 3D preview.</p>
+        <p>I defined the features, category restrictions, interface and export requirements. <strong>I used ChatGPT to implement the software</strong>, then tested the early builds on Windows and iterated on the results. One example was the lighting: I recreated the desired spotlight behaviour in Blender after the initial implementations kept moving the focal point instead of the light source.</p>
+        <div class="decal-gallery" aria-label="Modifier and viewport studies">
+          <figure class="decal-figure">
+   <button class="zoomable-image" type="button" data-zoom-src="../assets/images/decal-processor/heavily-damaged.webp" data-zoom-caption="Weathered sticker using the same source artwork." aria-label="Enlarge Weathered sticker using the same source artwork.">
+     <img src="../assets/images/decal-processor/heavily-damaged.webp" alt="Weathered sticker using the same source artwork." width="1600" height="900" loading="lazy" decoding="async">
+     <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 20 20"></path></svg><span>Zoom</span></span>
+   </button><figcaption>Weathered sticker using the same source artwork.</figcaption>
+ </figure>
+<figure class="decal-figure">
+   <button class="zoomable-image" type="button" data-zoom-src="../assets/images/decal-processor/modifier-mask.webp" data-zoom-caption="Isolated edge-erosion mask for targeted adjustments." aria-label="Enlarge Isolated edge-erosion mask for targeted adjustments.">
+     <img src="../assets/images/decal-processor/modifier-mask.webp" alt="Isolated edge-erosion mask for targeted adjustments." width="1600" height="900" loading="lazy" decoding="async">
+     <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 20 20"></path></svg><span>Zoom</span></span>
+   </button><figcaption>Isolated edge-erosion mask for targeted adjustments.</figcaption>
+ </figure>
+<figure class="decal-figure">
+   <button class="zoomable-image" type="button" data-zoom-src="../assets/images/decal-processor/grime-source-mask.webp" data-zoom-caption="Procedural source mask; no artwork required." aria-label="Enlarge Procedural source mask; no artwork required.">
+     <img src="../assets/images/decal-processor/grime-source-mask.webp" alt="Procedural source mask; no artwork required." width="1600" height="900" loading="lazy" decoding="async">
+     <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 20 20"></path></svg><span>Zoom</span></span>
+   </button><figcaption>Procedural source mask; no artwork required.</figcaption>
+ </figure>
+<figure class="decal-figure">
+   <button class="zoomable-image" type="button" data-zoom-src="../assets/images/decal-processor/normal-map.webp" data-zoom-caption="Generated tangent-space normal map." aria-label="Enlarge Generated tangent-space normal map.">
+     <img src="../assets/images/decal-processor/normal-map.webp" alt="Generated tangent-space normal map." width="1600" height="900" loading="lazy" decoding="async">
+     <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 20 20"></path></svg><span>Zoom</span></span>
+   </button><figcaption>Generated tangent-space normal map.</figcaption>
+ </figure>
+        </div>
+      </div>
+    </section>
 
-<section class="section shell" aria-labelledby="milestones">
-  <header class="section-header pcg-log-header">
-    <div><p class="technical-label">Technical evidence</p><h2 id="milestones">Development milestones</h2></div>
-    <p class="section-note">Milestones will be published individually as there is something demonstrable, rather than waiting for both frameworks to be finished.</p>
-  </header>
-  <div class="vuul-log">
-    <details class="vuul-milestone">
-      <summary>Procedural environment milestones <span>Planned</span></summary>
-      <p>Evaluate a small environment test for repeatable generation, readable debug output and controls an artist can use without editing the graph.</p>
-    </details>
-    <details class="vuul-milestone">
-      <summary>Stylised rendering milestones <span>Planned</span></summary>
-      <p>Evaluate adjustable shading and outlines across different assets and lighting conditions before extending the effect set.</p>
-    </details>
-    <!-- Add each published milestone as a new .vuul-milestone details block.
-         Use a unique id and put the title, date and Published status in its summary.
-         In the body, include demonstrated results, annotated graphs, artist controls,
-         implementation challenges and solutions, and measurements with test conditions.
-         Add only available evidence. Use .vuul-video for a titled, lazy video embed. -->
-  </div>
-</section>
-
-<section class="section shell" aria-labelledby="documentation">
-  <div class="vuul-panel vuul-doc">
-    <p class="technical-label">Development documentation</p>
-    <h2 id="documentation">Camp n Tale</h2>
-    <p>Camp n Tale is the creative identity under which I document this work through monthly devlogs and technical breakdowns. The focus is on what I built, why I made each decision and what testing revealed.</p>
-    <!-- Add published devlogs as dated links here; embed video only once it is available. -->
-  </div>
-</section>
+    <section class="decal-step" aria-labelledby="current">
+      <h3 id="current">The current situation.</h3>
+      <div class="decal-copy">
+        <p>Version 0.2 is a working prototype with most of the intended features in place. It supports stickers, posters, dirt and grime, graffiti, embroidery and engraving. Artists can adjust compatible modifiers, isolate their masks, inspect individual texture channels and preview decals on different PBR surfaces.</p>
+        <p>The tool exports texture maps for Blender, Unity and Unreal, with an embedded PBR material in the optional Blender-ready GLB. Surface thickness is currently represented through normal and height maps rather than extruded geometry. Full engine shader packages are planned, not yet included.</p>
+        <p>I am now entering the early testing phase. The next stage is to refine the procedural effects, balance realistic and stylised presets across categories, validate the exports and improve usability and performance. The priority is making the tool reliable enough to use in production.</p>
+      </div>
+    </section>
+    <div class="decal-gallery decal-categories" aria-label="Decal category examples"><figure class="decal-figure">
+   <button class="zoomable-image" type="button" data-zoom-src="../assets/images/decal-processor/poster-workspace.webp" data-zoom-caption="Poster · tape and pin attachments" aria-label="Enlarge Poster · tape and pin attachments">
+     <img src="../assets/images/decal-processor/poster-workspace.webp" alt="Poster · tape and pin attachments" width="1600" height="900" loading="lazy" decoding="async">
+     <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 20 20"></path></svg><span>Zoom</span></span>
+   </button><figcaption>Poster · tape and pin attachments</figcaption>
+ </figure>
+<figure class="decal-figure">
+   <button class="zoomable-image" type="button" data-zoom-src="../assets/images/decal-processor/graffiti-workspace.webp" data-zoom-caption="Graffiti · paint and wear controls" aria-label="Enlarge Graffiti · paint and wear controls">
+     <img src="../assets/images/decal-processor/graffiti-workspace.webp" alt="Graffiti · paint and wear controls" width="1600" height="900" loading="lazy" decoding="async">
+     <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 20 20"></path></svg><span>Zoom</span></span>
+   </button><figcaption>Graffiti · paint and wear controls</figcaption>
+ </figure>
+<figure class="decal-figure">
+   <button class="zoomable-image" type="button" data-zoom-src="../assets/images/decal-processor/grime-generator.webp" data-zoom-caption="Grime · procedural stain on a PBR substrate" aria-label="Enlarge Grime · procedural stain on a PBR substrate">
+     <img src="../assets/images/decal-processor/grime-generator.webp" alt="Grime · procedural stain on a PBR substrate" width="1600" height="900" loading="lazy" decoding="async">
+     <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 20 20"></path></svg><span>Zoom</span></span>
+   </button><figcaption>Grime · procedural stain on a PBR substrate</figcaption>
+ </figure>
+<figure class="decal-figure">
+   <button class="zoomable-image" type="button" data-zoom-src="../assets/images/decal-processor/holographic-cylinder.webp" data-zoom-caption="Sticker · holographic material preview" aria-label="Enlarge Sticker · holographic material preview">
+     <img src="../assets/images/decal-processor/holographic-cylinder.webp" alt="Sticker · holographic material preview" width="1600" height="900" loading="lazy" decoding="async">
+     <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 20 20"></path></svg><span>Zoom</span></span>
+   </button><figcaption>Sticker · holographic material preview</figcaption>
+ </figure>
+<figure class="decal-figure">
+   <button class="zoomable-image" type="button" data-zoom-src="../assets/images/decal-processor/embroidery-workspace.webp" data-zoom-caption="Embroidery · stitched fabric patch" aria-label="Enlarge Embroidery · stitched fabric patch">
+     <img src="../assets/images/decal-processor/embroidery-workspace.webp" alt="Embroidery · stitched fabric patch" width="1600" height="900" loading="lazy" decoding="async">
+     <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 20 20"></path></svg><span>Zoom</span></span>
+   </button><figcaption>Embroidery · stitched fabric patch</figcaption>
+ </figure>
+<figure class="decal-figure">
+   <button class="zoomable-image" type="button" data-zoom-src="../assets/images/decal-processor/engraving-recessed.webp" data-zoom-caption="Engraving · recessed text on wood" aria-label="Enlarge Engraving · recessed text on wood">
+     <img src="../assets/images/decal-processor/engraving-recessed.webp" alt="Engraving · recessed text on wood" width="1600" height="900" loading="lazy" decoding="async">
+     <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 20 20"></path></svg><span>Zoom</span></span>
+   </button><figcaption>Engraving · recessed text on wood</figcaption>
+ </figure></div>
+<details class="decal-details"><summary>More prototype tests</summary><div class="decal-export"><figure class="decal-figure">
+   <button class="zoomable-image" type="button" data-zoom-src="../assets/images/decal-processor/engraving-raised.webp" data-zoom-caption="Raised relief using the same engraving artwork." aria-label="Enlarge Raised relief using the same engraving artwork.">
+     <img src="../assets/images/decal-processor/engraving-raised.webp" alt="Raised relief using the same engraving artwork." width="1600" height="900" loading="lazy" decoding="async">
+     <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 20 20"></path></svg><span>Zoom</span></span>
+   </button><figcaption>Raised relief using the same engraving artwork.</figcaption>
+ </figure><figure class="decal-figure">
+   <button class="zoomable-image" type="button" data-zoom-src="../assets/images/decal-processor/export-blender.webp" data-zoom-caption="Blender export settings, including GLB and map selection." aria-label="Enlarge Blender export settings, including GLB and map selection.">
+     <img src="../assets/images/decal-processor/export-blender.webp" alt="Blender export settings, including GLB and map selection." width="500" height="490" loading="lazy" decoding="async">
+     <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 20 20"></path></svg><span>Zoom</span></span>
+   </button><figcaption>Blender export settings, including GLB and map selection.</figcaption>
+ </figure></div></details>
+    <p class="decal-note">Screenshots are captures from the v0.2 development application, not UI mock-ups or finished in-game assets. Preview substrate materials: ambientCG (CC0).</p>
+  </article>
 </main>
 <footer class="site-footer shell">
-<span>Andrei-Constantin Purcăreață</span>
-<span>Technical Art · PCG · Realtime 3D</span>
-<span>© 2026</span>
+  <span>Andrei-Constantin Purcăreață</span><span>Technical Art · PCG · Realtime 3D</span><span>© 2026</span>
 </footer>
 </body>
 </html>
